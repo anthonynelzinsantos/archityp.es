@@ -3,6 +3,8 @@ title: "La maison de poupée (Paris)"
 date: 2025-09-05T15:00:00Z
 de:
   - "paris-fr"
+en:
+  - "scripte"
 slug: "la-maison-de-poupee-paris"
 ---
 

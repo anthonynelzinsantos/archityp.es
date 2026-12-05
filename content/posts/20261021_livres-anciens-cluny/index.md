@@ -3,6 +3,9 @@ title: "Livres anciens (Cluny)"
 date: 2026-10-21T15:00:00Z
 de:
   - "cluny-fr"
+en:
+  - "manuaire"
+  - "scripte"
 slug: "livres-anciens-cluny"
 ---
 

@@ -3,6 +3,8 @@ title: "Atelier d’encadrement (Lyon)"
 date: 2026-04-03T15:00:53Z
 de:
   - "lyon-fr"
+en:
+  - "scripte"
 slug: "atelier-dencadrement-lyon"
 ---
 

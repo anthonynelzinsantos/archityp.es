@@ -3,6 +3,9 @@ title: "Bar Restaurant Guitó (Barcelone)"
 date: 2026-05-15T15:00:05Z
 de:
   - "barcelone-es"
+en:
+  - "lineale"
+  - "manuaire"
 slug: "bar-restaurant-guito-barcelone"
 ---
 

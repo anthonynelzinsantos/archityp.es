@@ -3,6 +3,8 @@ title: "Textile Couleurs (Le Mans)"
 date: 2026-02-26T16:00:00Z
 de:
   - "le-mans-fr"
+en:
+  - "lineale"
 slug: "textile-couleurs-le-mans"
 ---
 

@@ -3,6 +3,8 @@ title: "Les liles (Barcelone)"
 date: 2026-05-27T15:00:00Z
 de:
   - "barcelone-es"
+en:
+  - "fantaisiste"
 slug: "les-liles-barcelone"
 ---
 

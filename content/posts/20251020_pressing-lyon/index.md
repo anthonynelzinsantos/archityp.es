@@ -3,6 +3,8 @@ title: "Pressing (Lyon)"
 date: 2025-10-20T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "pressing-lyon"
 ---
 

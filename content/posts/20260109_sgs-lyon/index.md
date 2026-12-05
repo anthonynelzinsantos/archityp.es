@@ -3,6 +3,9 @@ title: "SGS (Lyon)"
 date: 2026-01-09T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "empattement"
+  - "manuaire"
 slug: "sgs-lyon"
 ---
 

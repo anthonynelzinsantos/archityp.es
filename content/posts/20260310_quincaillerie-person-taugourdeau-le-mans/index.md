@@ -3,6 +3,8 @@ title: "Quincaillerie Person-Taugourdeau (Le Mans)"
 date: 2026-03-10T16:00:44Z
 de:
   - "le-mans-fr"
+en:
+  - "lineale"
 slug: "quincaillerie-person-taugourdeau-le-mans"
 ---
 

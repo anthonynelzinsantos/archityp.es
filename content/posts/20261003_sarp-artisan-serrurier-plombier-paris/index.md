@@ -3,6 +3,10 @@ title: "SARP Artisan Serrurier Plombier (Paris)"
 date: 2026-10-03T15:00:00Z
 de:
   - "paris-fr"
+en:
+  - "lineale"
+  - "manuaire"
+  - "scripte"
 slug: "sarp-artisan-serrurier-plombier-paris"
 ---
 

@@ -3,6 +3,8 @@ title: "Actua Immobilier (Aix-les-Bains)"
 date: 2026-07-11T15:00:00Z
 de:
   - "aix-les-bains-fr"
+en:
+  - "empattement"
 slug: "actua-immobilier-aix-les-bains"
 ---
 

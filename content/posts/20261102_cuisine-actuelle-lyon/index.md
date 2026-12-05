@@ -3,6 +3,8 @@ title: "Cuisine actuelle (Lyon)"
 date: 2026-11-02T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "cuisine-actuelle-lyon"
 ---
 

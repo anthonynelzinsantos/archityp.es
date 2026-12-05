@@ -3,6 +3,8 @@ title: "Zuem Stadtwappe (Strasbourg)"
 date: 2026-12-23T15:00:00Z
 de:
   - "strasbourg-fr"
+en:
+  - "manuaire"
 slug: "zuem-stadtwappe-strasbourg"
 ---
 

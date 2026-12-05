@@ -3,6 +3,8 @@ title: "Optique (Paris)"
 date: 2025-09-15T15:00:00Z
 de:
   - "paris-fr"
+en:
+  - "lineale"
 slug: "optique-paris"
 ---
 

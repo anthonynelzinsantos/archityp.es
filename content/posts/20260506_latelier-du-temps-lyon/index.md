@@ -3,6 +3,8 @@ title: "L’atelier du temps (Lyon)"
 date: 2026-05-06T15:00:41Z
 de:
   - "lyon-fr"
+en:
+  - "fantaisiste"
 slug: "latelier-du-temps-lyon"
 ---
 

@@ -3,6 +3,9 @@ title: "Auto Deal (Lyon)"
 date: 2025-12-22T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
+  - "scripte"
 slug: "auto-deal-lyon"
 ---
 

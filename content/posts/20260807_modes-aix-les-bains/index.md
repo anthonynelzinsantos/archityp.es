@@ -3,6 +3,8 @@ title: "Modes (Aix-les-Bains)"
 date: 2026-08-07T15:00:00Z
 de:
   - "aix-les-bains-fr"
+en:
+  - "empattement"
 slug: "modes-aix-les-bains"
 ---
 

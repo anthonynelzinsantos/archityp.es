@@ -3,6 +3,8 @@ title: "Boulangerie viennoiserie (Lyon)"
 date: 2026-01-15T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "empattement"
 slug: "boulangerie-viennoiserie-lyon"
 ---
 

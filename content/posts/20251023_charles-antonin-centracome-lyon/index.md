@@ -3,6 +3,9 @@ title: "Charles Antonin/Centracome (Lyon)"
 date: 2025-10-23T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "empattement"
+  - "lineale"
 slug: "charles-antonin-centracome-lyon"
 ---
 

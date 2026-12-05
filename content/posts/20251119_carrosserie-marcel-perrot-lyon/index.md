@@ -3,6 +3,8 @@ title: "Carrosserie Marcel Perrot (Lyon)"
 date: 2025-11-19T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "carrosserie-marcel-perrot-lyon"
 ---
 

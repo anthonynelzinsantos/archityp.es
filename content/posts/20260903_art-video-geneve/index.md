@@ -3,6 +3,8 @@ title: "Art Vidéo (Genève)"
 date: 2026-09-03T15:00:00Z
 de:
   - "geneve-ch"
+en:
+  - "empattement"
 slug: "art-video-geneve"
 ---
 

@@ -3,6 +3,9 @@ title: "Jancarthier Voyages (Lyon)"
 date: 2026-11-26T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "empattement"
+  - "lineale"
 slug: "jancarthier-voyages-lyon"
 ---
 

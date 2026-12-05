@@ -3,6 +3,9 @@ title: "Parzini Fourrures (Genève)"
 date: 2026-08-19T15:00:00Z
 de:
   - "geneve-ch"
+en:
+  - "lineale"
+  - "scripte"
 slug: "parzini-fourrures-geneve"
 ---
 

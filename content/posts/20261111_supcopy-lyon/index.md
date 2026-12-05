@@ -3,6 +3,9 @@ title: "Sup’Copy (Lyon)"
 date: 2026-11-11T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
+  - "manuaire"
 slug: "supcopy-lyon"
 ---
 

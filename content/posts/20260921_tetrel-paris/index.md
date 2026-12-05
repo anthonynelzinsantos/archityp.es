@@ -3,6 +3,8 @@ title: "Tétrel (Paris)"
 date: 2026-09-21T15:00:00Z
 de:
   - "paris-fr"
+en:
+  - "lineale"
 slug: "tetrel-paris"
 ---
 

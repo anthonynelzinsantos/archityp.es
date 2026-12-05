@@ -3,6 +3,8 @@ title: "Rhône Alpes Ménager (Lyon)"
 date: 2025-11-22T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "rhone-alpes-menager-lyon"
 ---
 

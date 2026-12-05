@@ -3,6 +3,9 @@ title: "Coiffure Maurice-Corinne (Strasbourg)"
 date: 2026-12-20T15:00:00Z
 de:
   - "strasbourg-fr"
+en:
+  - "empattement"
+  - "lineale"
 slug: "coiffure-maurice-corinne-strasbourg"
 ---
 

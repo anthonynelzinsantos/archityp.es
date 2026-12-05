@@ -31,7 +31,7 @@ Two kinds of text, two places:
 
 ### Families of lettering
 
-Every architype can be filed under one or more families of lettering (a storefront can mix several): `lineale` (sans serif), `empattement` (serif, slab serifs included), `scripte` (script), `manuaire` (inspired by the nib or the brush, blackletter included), `geometrique` (letters constructed from tape, beams or other material) and `fantaisiste` (everything else). Add, rename or reorder them by editing `content/en/`; a family appears on the site once at least one architype is filed under it.
+Every architype can be filed under one or more families of lettering (a storefront can mix several): `lineale` (sans serif), `empattement` (serif, slab serifs included), `scripte` (script), `manuaire` (inspired by the nib or the brush, blackletter included), `construite` (letters constructed from tape, beams or other material) and `fantaisiste` (everything else). Add, rename or reorder them by editing `content/en/`; a family appears on the site once at least one architype is filed under it.
 
 - `en:` absent → not classified yet.
 - `en: []` → reviewed, no legible lettering (so it stops showing up in the triage).

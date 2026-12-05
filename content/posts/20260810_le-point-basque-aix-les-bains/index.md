@@ -3,6 +3,11 @@ title: "Le point basque (Aix-les-Bains)"
 date: 2026-08-10T15:00:00Z
 de:
   - "aix-les-bains-fr"
+en:
+  - "empattement"
+  - "manuaire"
+  - "lineale"
+  - "scripte"
 slug: "le-point-basque-aix-les-bains"
 ---
 

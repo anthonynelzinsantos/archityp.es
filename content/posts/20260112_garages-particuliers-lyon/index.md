@@ -3,6 +3,8 @@ title: "Garages particuliers (Lyon)"
 date: 2026-01-12T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "garages-particuliers-lyon"
 ---
 

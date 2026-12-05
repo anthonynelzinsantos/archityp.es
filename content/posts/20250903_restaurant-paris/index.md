@@ -3,6 +3,8 @@ title: "Restaurant (Paris)"
 date: 2025-09-03T15:00:00Z
 de:
   - "paris-fr"
+en:
+  - "scripte"
 slug: "restaurant-paris"
 ---
 

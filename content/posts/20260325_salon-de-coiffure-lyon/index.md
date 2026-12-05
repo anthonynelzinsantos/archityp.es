@@ -3,6 +3,8 @@ title: "Salon de coiffure (Lyon)"
 date: 2026-03-25T16:00:34Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "salon-de-coiffure-lyon"
 ---
 

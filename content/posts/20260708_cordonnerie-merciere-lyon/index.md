@@ -3,6 +3,10 @@ title: "Cordonnerie Mercière (Lyon)"
 date: 2026-07-08T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
+  - "scripte"
+  - "empattement"
 slug: "cordonnerie-merciere-lyon"
 ---
 

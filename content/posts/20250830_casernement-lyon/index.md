@@ -3,6 +3,8 @@ title: "Casernement (Lyon)"
 date: 2025-08-30T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "casernement-lyon"
 ---
 

@@ -3,6 +3,8 @@ title: "Papeterie Bossuet (Lyon)"
 date: 2025-12-19T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "papeterie-bossuet-lyon"
 ---
 

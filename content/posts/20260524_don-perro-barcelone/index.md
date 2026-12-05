@@ -3,6 +3,8 @@ title: "Don Perro (Barcelone)"
 date: 2026-05-24T15:00:25Z
 de:
   - "barcelone-es"
+en:
+  - "lineale"
 slug: "don-perro-barcelone"
 ---
 

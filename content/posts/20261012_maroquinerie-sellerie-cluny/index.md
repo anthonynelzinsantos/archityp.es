@@ -3,6 +3,8 @@ title: "Maroquinerie sellerie (Cluny)"
 date: 2026-10-12T15:00:00Z
 de:
   - "cluny-fr"
+en:
+  - "lineale"
 slug: "maroquinerie-sellerie-cluny"
 ---
 

@@ -3,6 +3,8 @@ title: "Bistro Ernest (Paris)"
 date: 2025-09-19T15:00:00Z
 de:
   - "paris-fr"
+en:
+  - "fantaisiste"
 slug: "bistro-ernest-paris"
 ---
 

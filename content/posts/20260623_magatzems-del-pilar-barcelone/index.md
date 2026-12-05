@@ -3,6 +3,8 @@ title: "Magatzems del Pilar (Barcelone)"
 date: 2026-06-23T15:00:00Z
 de:
   - "barcelone-es"
+en:
+  - "lineale"
 slug: "magatzems-del-pilar-barcelone"
 ---
 

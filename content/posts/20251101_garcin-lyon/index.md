@@ -3,6 +3,8 @@ title: "Garcin (Lyon)"
 date: 2025-11-01T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "garcin-lyon"
 ---
 

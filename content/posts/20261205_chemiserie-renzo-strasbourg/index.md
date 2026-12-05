@@ -3,6 +3,10 @@ title: "Chemiserie Renzo (Strasbourg)"
 date: 2026-12-05T15:00:00Z
 de:
   - "strasbourg-fr"
+en:
+  - "empattement"
+  - "scripte"
+  - "fantaisiste"
 slug: "chemiserie-renzo-strasbourg"
 ---
 

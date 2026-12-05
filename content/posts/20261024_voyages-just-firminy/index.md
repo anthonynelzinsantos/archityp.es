@@ -3,6 +3,9 @@ title: "Voyages Just (Firminy)"
 date: 2026-10-24T15:00:00Z
 de:
   - "firminy-fr"
+en:
+  - "empattement"
+  - "lineale"
 slug: "voyages-just-firminy"
 ---
 

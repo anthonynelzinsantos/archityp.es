@@ -3,6 +3,8 @@ title: "Autos Ollier (Lyon)"
 date: 2026-11-14T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "autos-ollier-lyon"
 ---
 

@@ -3,6 +3,8 @@ title: "Café lyrique (Genève)"
 date: 2026-08-31T15:00:00Z
 de:
   - "geneve-ch"
+en:
+  - "manuaire"
 slug: "cafe-lyrique-geneve"
 ---
 

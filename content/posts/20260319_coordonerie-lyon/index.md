@@ -3,6 +3,9 @@ title: "Coordonerie (Lyon)"
 date: 2026-03-19T16:00:50Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
+  - "scripte"
 slug: "coordonerie-lyon"
 ---
 

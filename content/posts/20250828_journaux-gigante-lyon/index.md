@@ -3,6 +3,8 @@ title: "Journaux Gigante (Lyon)"
 date: 2025-08-28T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "journaux-gigante-lyon"
 ---
 

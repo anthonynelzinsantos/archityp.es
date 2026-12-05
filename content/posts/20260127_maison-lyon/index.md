@@ -3,6 +3,8 @@ title: "Maison (Lyon)"
 date: 2026-01-27T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "scripte"
 slug: "maison-lyon"
 ---
 

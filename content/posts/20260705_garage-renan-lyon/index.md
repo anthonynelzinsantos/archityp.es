@@ -3,6 +3,9 @@ title: "Garage Renan (Lyon)"
 date: 2026-07-05T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
+  - "scripte"
 slug: "garage-renan-lyon"
 ---
 

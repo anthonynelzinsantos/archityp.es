@@ -3,6 +3,8 @@ title: "Serrurerie Ferronerie Sampaio (Lyon)"
 date: 2026-01-21T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "serrurerie-ferronerie-sampaio-lyon"
 ---
 

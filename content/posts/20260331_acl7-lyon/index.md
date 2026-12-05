@@ -3,6 +3,8 @@ title: "ACL7 (Lyon)"
 date: 2026-03-31T15:00:40Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "acl7-lyon"
 ---
 

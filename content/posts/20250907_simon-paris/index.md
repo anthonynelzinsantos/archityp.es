@@ -3,6 +3,9 @@ title: "Simon (Paris)"
 date: 2025-09-07T15:00:00Z
 de:
   - "paris-fr"
+en:
+  - "empattement"
+  - "manuaire"
 slug: "simon-paris"
 ---
 

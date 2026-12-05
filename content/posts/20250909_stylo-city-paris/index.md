@@ -3,6 +3,9 @@ title: "Stylo City (Paris)"
 date: 2025-09-09T15:00:00Z
 de:
   - "paris-fr"
+en:
+  - "fantaisiste"
+  - "scripte"
 slug: "stylo-city-paris"
 ---
 

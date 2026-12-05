@@ -3,6 +3,8 @@ title: "La frégate (Toulon)"
 date: 2025-10-11T15:00:00Z
 de:
   - "toulon-fr"
+en:
+  - "fantaisiste"
 slug: "la-fregate-toulon"
 ---
 

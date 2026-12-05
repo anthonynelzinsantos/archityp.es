@@ -3,6 +3,9 @@ title: "La maison de la clé (Lyon)"
 date: 2026-02-02T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
+  - "scripte"
 slug: "la-maison-de-la-cle-lyon"
 ---
 

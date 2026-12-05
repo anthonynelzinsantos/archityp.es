@@ -3,6 +3,9 @@ title: "Transports P. Reynaud (Lyon)"
 date: 2026-02-17T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
+  - "scripte"
 slug: "transports-p-reynaud-lyon"
 ---
 

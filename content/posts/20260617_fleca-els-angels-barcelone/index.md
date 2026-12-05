@@ -3,6 +3,8 @@ title: "Fleca Els Àngels (Barcelone)"
 date: 2026-06-17T15:00:00Z
 de:
   - "barcelone-es"
+en:
+  - "construite"
 slug: "fleca-els-angels-barcelone"
 ---
 

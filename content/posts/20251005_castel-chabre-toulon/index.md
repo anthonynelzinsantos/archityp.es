@@ -3,6 +3,8 @@ title: "Castel Chabre (Toulon)"
 date: 2025-10-05T15:00:00Z
 de:
   - "toulon-fr"
+en:
+  - "lineale"
 slug: "castel-chabre-toulon"
 ---
 

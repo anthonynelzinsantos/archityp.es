@@ -3,6 +3,8 @@ title: "Maison du tapis (Lyon)"
 date: 2025-11-04T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "fantaisiste"
 slug: "maison-du-tapis-lyon"
 ---
 

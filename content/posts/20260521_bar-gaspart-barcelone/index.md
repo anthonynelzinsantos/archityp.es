@@ -3,6 +3,8 @@ title: "Bar Gaspart (Barcelone)"
 date: 2026-05-21T15:00:29Z
 de:
   - "barcelone-es"
+en:
+  - "lineale"
 slug: "bar-gaspart-barcelone"
 ---
 

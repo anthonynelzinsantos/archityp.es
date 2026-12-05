@@ -3,6 +3,8 @@ title: "Papèterie Brachard (Genève)"
 date: 2026-08-22T15:00:00Z
 de:
   - "geneve-ch"
+en:
+  - "empattement"
 slug: "papeterie-brachard-geneve"
 ---
 

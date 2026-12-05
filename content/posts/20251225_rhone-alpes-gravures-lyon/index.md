@@ -3,6 +3,8 @@ title: "Rhône-Alpes Gravures (Lyon)"
 date: 2025-12-25T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "rhone-alpes-gravures-lyon"
 ---
 

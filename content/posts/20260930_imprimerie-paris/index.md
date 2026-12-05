@@ -3,6 +3,8 @@ title: "Imprimerie (Paris)"
 date: 2026-09-30T15:00:00Z
 de:
   - "paris-fr"
+en:
+  - "lineale"
 slug: "imprimerie-paris"
 ---
 

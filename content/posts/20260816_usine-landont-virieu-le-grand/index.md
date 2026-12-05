@@ -3,6 +3,8 @@ title: "Usine Landot (Virieu-le-Grand)"
 date: 2026-08-16T15:00:00Z
 de:
   - "virieu-le-grand-fr"
+en:
+  - "empattement"
 slug: "usine-landot-virieu-le-grand"
 ---
 

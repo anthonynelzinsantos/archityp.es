@@ -3,6 +3,8 @@ title: "Jecebel Charpente Traditionnelle (Lyon)"
 date: 2026-02-11T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "jecebel-charpente-traditionnelle-lyon"
 ---
 
