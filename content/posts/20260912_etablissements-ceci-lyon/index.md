@@ -3,6 +3,8 @@ title: "Établissements Ceci (Lyon)"
 date: 2026-09-12T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "etablissements-ceci-lyon"
 ---
 

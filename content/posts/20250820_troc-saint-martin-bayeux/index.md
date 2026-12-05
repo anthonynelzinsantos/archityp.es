@@ -3,6 +3,8 @@ title: "Troc Saint Martin (Bayeux)"
 date: 2025-08-20T15:00:00Z
 de:
   - "bayeux-fr"
+en:
+  - "manuaire"
 slug: "troc-saint-martin-bayeux"
 ---
 

@@ -1,0 +1,99 @@
+@layer typography;
+
+@layer typography {
+
+	html {
+		-webkit-font-smoothing: antialiased;
+		text-rendering: optimizeLegibility;
+		font-synthesis: none;
+		-moz-text-size-adjust: none;
+		-webkit-text-size-adjust: none;
+		text-size-adjust: none;
+	}
+
+	body {
+		font-size-adjust: from-font;
+		font-optical-sizing: auto;
+		font-variant-ligatures: common-ligatures contextual;
+		font-kerning: normal;
+		line-height: 1.5;
+	}
+
+	:root {
+		--step-0: clamp(1rem, 0.95rem + 0.25cqi, 1.125rem);
+		--step-1: clamp(1.05rem, 0.95rem + 0.5cqi, 1.3rem);
+		--step-2: clamp(1.6rem, 1.1rem + 2.2cqi, 3.2rem);
+		--step-3: clamp(2rem, 1.5rem + 2.2cqi, 3rem);
+	}
+
+	:is(h1, h2, h3, h4, h5, h6), p, blockquote, figcaption, li {
+		text-box: trim-both cap alphabetic;
+	}
+
+	:is(h1, h2, h3, h4, h5, h6), blockquote, figcaption {
+		text-wrap: balance;
+	}
+
+	p, li, dd {
+		text-wrap: pretty;
+		max-width: 65ch;
+	}
+
+	[contenteditable="true"] {
+		text-wrap: stable;
+	}
+
+	p, li, dd {
+		hyphens: auto;
+		-webkit-hyphens: auto;
+		hyphenate-limit-chars: 6 3 3;
+		hyphenate-limit-lines: 2;
+		hyphenate-limit-zone: 8%;
+		hyphenate-limit-last: always;
+		-webkit-hyphenate-limit-before: 3;
+		-webkit-hyphenate-limit-after: 3;
+		-webkit-hyphenate-limit-lines: 2;
+	}
+
+	pre, code, var, samp, kbd, :is(h1, h2, h3, h4, h5, h6) {
+		hyphens: manual;
+		-webkit-hyphens: manual;
+	}
+
+	blockquote, p {
+		hanging-punctuation: first allow-end last;
+	}
+
+	a {
+		text-decoration-thickness: from-font;
+		text-underline-offset: 0.15em;
+		text-decoration-skip-ink: auto;
+	}
+
+	.emoji-color { font-variant-emoji: emoji; }
+	.emoji-mono { font-variant-emoji: text; }
+
+	:where(:lang(fr)) > * { quotes: "«\202F" "\202F»" "“" "”"; }
+	:where(:lang(en)) > * { quotes: "“" "”" "‘" "’"; }
+
+	q::before { content: open-quote; }
+	q::after { content: close-quote; }
+
+	@supports (font-variant-position: sub) {
+		:is(sub, .sub) {
+			vertical-align: baseline;
+			font-size: 100%;
+			line-height: inherit;
+			font-variant-position: sub;
+		}
+	}
+
+	@supports (font-variant-position: super) {
+		:is(sup, .sup) {
+			vertical-align: baseline;
+			font-size: 100%;
+			line-height: inherit;
+			font-variant-position: super;
+		}
+	}
+}

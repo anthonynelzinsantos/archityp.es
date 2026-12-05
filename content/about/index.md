@@ -6,26 +6,14 @@ layout: single
 url: /about/
 ---
 
-Bonjour ! Je m'appelle [Anthony Nelzin-Santos](https://anthonynelzinsantos.com/). Au fil des années et de mes voyages, j'ai photographié des milliers de devantures pour documenter une tradition typographique en voie de disparition. Ce sont mes « architypes », les mémoires d'un passé (pas si) lointain qui alimentent ma pratique artistique.
-
-## Naviguer sur Architypes
-
-Vous pouvez passer d'une photo à l'autre :
-
-- avec les touches **←** et **→** ou **J** et **K** de votre clavier ;
-- en balayant vers la droite ou la gauche sur l'écran tactile de votre smartphone.
-
-Vous pouvez revenir à la page d'accueil :
-
-- en cliquant sur le bouton de fermeture de l'article ;
-- en cliquant en dehors de l'article ;
-- avec la touche **␛** de votre clavier.
+Bonjour ! Je m'appelle [Anthony Nelzin-Santos](https://anthonynelzinsantos.com/). Au fil des années et de mes voyages, j'ai photographié des milliers de devantures pour documenter une tradition typographique en voie de disparition. Ce sont mes « architypes », les mémoires d'un passé (pas si) lointain qui alimentent ma pratique artistique.
 
 ## Suivre Architypes
 
 Vous pouvez être informé de la publication de nouveaux architypes :
 
 - en vous abonnant [au flux RSS](https://archityp.es/index.xml) ;
+- en suivant *Architypes* [sur Instagram](https://www.instagram.com/archityp.es/) ;
 - en suivant *Architypes* [sur Mastodon](https://mastodon.social/@architypes) ;
 - en suivant *Architypes* [sur Threads](https://www.threads.com/@archityp.es).
 

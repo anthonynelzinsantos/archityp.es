@@ -3,6 +3,8 @@ title: "Au genêt (Lyon)"
 date: 2026-04-12T15:00:54Z
 de:
   - "lyon-fr"
+en:
+  - "scripte"
 slug: "au-genet-lyon"
 ---
 

@@ -1,11 +1,14 @@
-{{ $feature := .Resources.GetMatch "feature.*" }}
+{{ $page := . }}
+{{ $sizes := "(min-width: 1020px) 300px, (min-width: 641px) calc((100vw - 50px) / 3), calc((100vw - 40px) / 2)" }}
+{{ if reflect.IsMap . }}{{ $page = .page }}{{ $sizes = .sizes }}{{ end }}
+{{ $feature := $page.Resources.GetMatch "feature.*" }}
 {{ if $feature }}
 	{{ $s  := $feature.Resize  "300x" }}
 	{{ $m  := $feature.Resize  "750x" }}
 	{{ $l  := $feature.Resize "1140x" }}
 	{{ $xl := $feature.Resize "1920x" }}
-	<figure class="{{ partial "post-class.html" . }}">
-		<a class="post-link" aria-label="Navigate to {{ .Title }} page" href="{{ .RelPermalink }}">
+	<figure class="{{ partial "post-class.html" $page }}" data-de="{{ delimit ($page.Params.de | default slice) " " }}" data-en="{{ delimit ($page.Params.en | default slice) " " }}">
+		<a class="post-link" aria-label="{{ i18n "tile" (dict "Title" $page.Title) }}" href="{{ $page.RelPermalink }}">
 			<img
 				class="post-image"
 				loading="lazy"
@@ -13,9 +16,9 @@
 						{{ $m.RelPermalink }} 750w,
 						{{ $l.RelPermalink }} 1140w,
 						{{ $xl.RelPermalink }} 1920w"
-				sizes="(min-width: 1020px) 300px, (min-width: 641px) calc((100vw - 50px) / 3), calc((100vw - 40px) / 2)"
+				sizes="{{ $sizes }}"
 				src="{{ $s.RelPermalink }}"
-				alt="{{ .Title }}"
+				alt="{{ $page.Title }}"
 			>
 		</a>
 	</figure>

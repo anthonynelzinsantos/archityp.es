@@ -3,6 +3,8 @@ title: "Frédéric Marchand (Paris)"
 date: 2025-09-17T15:00:00Z
 de:
   - "paris-fr"
+en:
+  - "scripte"
 slug: "frederic-marchand-paris"
 ---
 

@@ -3,6 +3,8 @@ title: "Tabac presse (Lyon)"
 date: 2026-11-08T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "tabac-presse-lyon"
 ---
 

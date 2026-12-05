@@ -3,6 +3,8 @@ title: "Épicerie Boulangerie/Alimentation (Saint-Gervais-les-Bains)"
 date: 2025-10-17T15:00:00Z
 de:
   - "saint-gervais-les-bains-fr"
+en:
+  - "lineale"
 slug: "epicerie-boulangerie-alimentation-saint-gervais-les-bains"
 ---
 

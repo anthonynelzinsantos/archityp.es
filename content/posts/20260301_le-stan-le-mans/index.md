@@ -3,6 +3,8 @@ title: "Le Stan (Le Mans)"
 date: 2026-03-01T16:00:49Z
 de:
   - "le-mans-fr"
+en:
+  - "scripte"
 slug: "le-stan-le-mans"
 ---
 

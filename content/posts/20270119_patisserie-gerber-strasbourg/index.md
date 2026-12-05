@@ -3,6 +3,8 @@ title: "Pâtisserie Gerber (Strasbourg)"
 date: 2027-01-19T15:00:00Z
 de:
   - "strasbourg-fr"
+en:
+  - "lineale"
 slug: "patisserie-gerber-strasbourg"
 ---
 

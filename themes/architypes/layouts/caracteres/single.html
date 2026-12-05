@@ -1,0 +1,121 @@
+{{ define "main" }}
+	{{ $feature := .Resources.GetMatch "feature.*" }}
+	{{ $src := index (first 1 (where site.RegularPages "Slug" .Params.inspired_by)) 0 }}
+	{{ with .Resources.GetMatch "font.*" }}
+		<style>
+			@font-face { font-display: swap; font-family: "{{ $.Title }}"; src: url({{ .RelPermalink }}) format("woff2"); }
+			.font { --specimen-font: "{{ $.Title }}", var(--font-display); --specimen-weight: 400; }
+		</style>
+	{{ end }}
+
+	<article class="font">
+		<header class="page-head page-head--place font-head">
+			<p class="eyebrow"><a href="{{ "/caracteres/" | relLangURL }}">{{ (site.GetPage "/caracteres").Title }}</a></p>
+			<h1 class="page-head__title" style="--len: {{ strings.RuneCount .Title }}">{{ .Title }}</h1>
+			{{ with $feature }}
+				{{ $s := .Resize "750x" }}
+				{{ $m := .Resize "1140x" }}
+				{{ $l := .Resize "1920x" }}
+				<div class="font-stage">
+					<img
+						srcset="{{ $s.RelPermalink }} 750w, {{ $m.RelPermalink }} 1140w, {{ $l.RelPermalink }} 1920w"
+						sizes="100vw"
+						src="{{ $m.RelPermalink }}"
+						width="{{ $l.Width }}" height="{{ $l.Height }}"
+						alt="">
+				</div>
+			{{ end }}
+		</header>
+
+		<div class="font-body">
+			<div class="font-text">
+				<p class="typeface__status"><span>{{ .Params.status }}</span>{{ with .Params.release }} <time>{{ . }}</time>{{ end }}</p>
+				{{ with .Description }}<p class="font-lead">{{ . }}</p>{{ end }}
+				<div class="font-copy">{{ .Content }}</div>
+			</div>
+			<aside class="font-aside">
+				{{ with $src }}
+					<div class="font-inspired" data-gallery>
+						<p class="eyebrow">{{ i18n "font.inspired" }}</p>
+						{{ partial "loop.html" (dict "page" . "sizes" "(min-width: 861px) min(22.5rem, 27vw), 12rem") }}
+						<p class="font-inspired__name"><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+					</div>
+				{{ end }}
+			</aside>
+		</div>
+
+		{{ with .Resources.Match "specimen-*" }}
+			<section class="font-section font-specimens" aria-labelledby="specimens-title">
+				<h2 id="specimens-title">{{ i18n "font.specimens" }}</h2>
+				<div class="font-specimens__list">
+					{{ range . }}
+						{{ $m := .Resize "750x" }}
+						{{ $l := .Resize "1140x" }}
+						<figure>
+							<img
+								loading="lazy"
+								srcset="{{ $m.RelPermalink }} 750w, {{ $l.RelPermalink }} 1140w{{ if ge .Width 1920 }}, {{ (.Resize "1920x").RelPermalink }} 1920w{{ end }}"
+								sizes="calc(100vw - 5rem)"
+								src="{{ $l.RelPermalink }}"
+								width="{{ $l.Width }}" height="{{ $l.Height }}"
+								alt="{{ .Params.alt }}">
+							{{ with .Params.caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+						</figure>
+					{{ end }}
+				</div>
+			</section>
+		{{ end }}
+
+		{{ with .Params.glyphs }}
+			<section class="font-section font-glyphs" aria-labelledby="glyphs-title" data-glyphs>
+				<h2 id="glyphs-title">{{ i18n "font.glyphs" }}</h2>
+				<p class="font-glyphs__hint" data-glyph-hint hidden>{{ i18n "font.glyphs_hint" }}</p>
+				<div class="font-glyphs__layout">
+					<div class="glyphs__preview" data-glyph-preview aria-hidden="true" hidden>
+						<span class="glyphs__big"></span>
+						<span class="glyphs__code"></span>
+					</div>
+					<div class="glyphs__groups">
+						{{ range . }}
+							<section class="glyph-group">
+								<h3>{{ .title }}</h3>
+								<p class="glyph-chars">{{ .chars }}</p>
+							</section>
+						{{ end }}
+					</div>
+				</div>
+			</section>
+		{{ end }}
+
+		{{ with .Params.licenses }}
+			<section class="font-section font-licenses" id="licences" aria-labelledby="licenses-title">
+				<h2 id="licenses-title">{{ i18n "font.licenses" }}</h2>
+				<div class="font-licenses__list">
+					{{ range . }}
+						{{ $price := .price }}
+						<article class="license">
+							<h3 class="license__name">{{ .title }}</h3>
+							{{ with .price }}<p class="license__price">{{ . }}</p>{{ end }}
+							{{ with .description }}<div class="license__text">{{ $.RenderString (dict "display" "block") . }}</div>{{ end }}
+							{{ with .terms }}<a class="license__terms" href="{{ . }}">{{ i18n "font.terms" }}</a>{{ end }}
+							{{ with .url }}<a class="license__buy" href="{{ . }}">{{ i18n "font.license_buy" (dict "Price" $price) }}</a>{{ end }}
+						</article>
+					{{ end }}
+				</div>
+			</section>
+		{{ end }}
+
+		{{ if .Params.licenses }}
+			<div class="font-buy">
+				<a href="#licences">{{ i18n "font.buy" }}</a>
+			</div>
+		{{ end }}
+	</article>
+
+	{{ with resources.Get "js/glyphs.js" | minify | fingerprint }}
+		<script src="{{ .RelPermalink }}" defer></script>
+	{{ end }}
+	{{ with resources.Get "js/font-buy.js" | minify | fingerprint }}
+		<script src="{{ .RelPermalink }}" defer></script>
+	{{ end }}
+{{ end }}

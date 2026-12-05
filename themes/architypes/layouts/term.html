@@ -1,10 +1,23 @@
 {{ define "main" }}
-	{{ $paginator := .Paginate .Pages }}
-	<div class="grid">
-		{{ range $paginator.Pages }}
-			{{ partial "loop.html" . }}
-		{{ end }}
-	</div>
+	{{ if eq .Data.Plural "en" }}
+		<header class="page-head page-head--en">
+			<p class="eyebrow"><a href="{{ "/en/" | relLangURL }}">{{ (site.GetPage "/en").Title }}</a></p>
+			<h1 class="page-head__title" style="--len: {{ strings.RuneCount .Title }}">{{ .Title }}</h1>
+			{{ with .Params.description }}<p class="lead">{{ . }}</p>{{ end }}
+		</header>
+		{{ partial "wall.html" (dict "pages" .Pages "kind" "en" "term" .File.ContentBaseName) }}
+	{{ else }}
+		{{ $city := partial "place-name.html" .Title }}
+		<header class="page-head page-head--place">
+			<p class="eyebrow"><a href="{{ "/de/" | relLangURL }}">{{ (site.GetPage "/de").Title }}</a>{{ with .Params.pays }} / {{ . }}{{ end }}</p>
+			<h1 class="page-head__title" style="--len: {{ strings.RuneCount $city }}">{{ $city }}</h1>
+			{{ if and .Params.lat .Params.lng }}
+				<div class="map-wrap map-wrap--place">
+					<div id="map" class="map" data-basemap="{{ site.Params.mapStyle }}" data-mode="place" data-zoom="9" data-text="{{ partial "map-text.html" }}" role="img" aria-label="{{ i18n "map.city" (dict "City" $city) }}"></div>
+				</div>
+				<script type="application/json" id="map-data">{{ jsonify (slice (dict "slug" .File.ContentBaseName "title" $city "lat" .Params.lat "lng" .Params.lng "count" (len .Pages) "url" "")) | safeJS }}</script>
+			{{ end }}
+		</header>
+		{{ partial "wall.html" (dict "pages" .Pages "kind" "de" "term" .File.ContentBaseName) }}
+	{{ end }}
 {{ end }}
-
-{{ define "max_pages" }}{{ (.Paginate .Pages).TotalPages }}{{ end }}

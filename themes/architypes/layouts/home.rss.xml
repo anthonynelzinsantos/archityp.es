@@ -6,8 +6,8 @@
 	<channel>
     	<title>{{ site.Title }}</title>
     	<link>{{ site.BaseURL }}</link>
-    	<description>{{ with site.Params.description }}{{ . }}{{ else }}Recent content on {{ site.Title }}{{ end }}</description>
-    	<language>{{ site.Language.LanguageCode | default site.Language.Lang }}</language>
+    	<description>{{ site.Params.description }}</description>
+    	<language>{{ site.Language.Locale | default site.Language.Lang }}</language>
     	<managingEditor>{{ site.Params.contactEmail }} ({{ site.Params.author }})</managingEditor>
     	<webMaster>{{ site.Params.contactEmail }} ({{ site.Params.author }})</webMaster>
     	<copyright>© {{ now.Year }} {{ site.Params.author }}</copyright>

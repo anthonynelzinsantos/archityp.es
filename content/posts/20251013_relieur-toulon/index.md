@@ -3,6 +3,8 @@ title: "Relieur (Toulon)"
 date: 2025-10-13T15:00:00Z
 de:
   - "toulon-fr"
+en:
+  - "empattement"
 slug: "relieur-toulon"
 ---
 

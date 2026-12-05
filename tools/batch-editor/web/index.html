@@ -205,12 +205,70 @@
     margin: 0;
   }
   .empty { color: var(--muted); font-size: 13px; }
+
+  fieldset { border: none; margin: 0; padding: 0; min-width: 0; }
+  legend { font-size: 13px; padding: 0; margin-bottom: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    border-radius: 99px;
+    padding: 4px 12px;
+    font-size: 13px;
+  }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .chip kbd {
+    font: inherit;
+    font-size: 11px;
+    opacity: 0.6;
+    margin-right: 4px;
+  }
+  .chips:empty { display: none; }
+  .chip .remove { opacity: 0.6; margin-left: 6px; }
+  #new-en > button { align-self: flex-end; }
+  .todo-dot {
+    flex-shrink: 0;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    align-self: center;
+    margin-right: auto;
+  }
+  header .spacer { flex: 1; }
+  #triage-open { border-color: var(--accent); color: var(--accent); }
+
+  #triage {
+    position: fixed; inset: 0; z-index: 10;
+    background: var(--bg);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 20px;
+    padding: 16px;
+  }
+  #triage-photo {
+    width: 100%; height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    background: var(--border);
+    border-radius: 8px;
+  }
+  .triage-side { display: flex; flex-direction: column; gap: 14px; min-height: 0; overflow-y: auto; }
+  .triage-side h2 { margin: 0; }
+  #triage-title { font-size: 18px; margin: 0; }
+  .triage-keys { display: flex; flex-direction: column; gap: 6px; }
+  .triage-keys .chip { text-align: left; border-radius: 8px; padding: 8px 12px; font-size: 15px; }
+  .triage-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+  .triage-actions button { flex: 1; padding: 10px; }
+  #triage-save { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  @media (max-width: 800px) {
+    #triage { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  }
 </style>
 </head>
 <body>
   <header>
     <h1>Architypes</h1>
     <p id="stats" class="muted"></p>
+    <span class="spacer"></span>
+    <button type="button" id="triage-open" hidden></button>
   </header>
   <main>
     <div class="left-col">
@@ -262,6 +320,16 @@
             <input type="time" id="time" value="15:00" required>
           </label>
         </div>
+        <label>Lettres de l’enseigne
+          <select id="en-select"></select>
+        </label>
+        <div id="new-en" class="row" hidden>
+          <label>Nouvelle famille
+            <input type="text" id="new-en-title" autocomplete="off" placeholder="Gothiques">
+          </label>
+          <button type="button" id="new-en-add">Ajouter</button>
+        </div>
+        <div id="en-chips" class="chips"></div>
         <label>Texte
           <textarea id="caption" rows="5" placeholder="Photo prise en…"></textarea>
         </label>
@@ -271,8 +339,26 @@
     </section>
   </main>
 
+  <div id="triage" hidden role="dialog" aria-label="Classer les lettres">
+    <img id="triage-photo" alt="">
+    <div class="triage-side">
+      <p class="muted" id="triage-progress"></p>
+      <h2>Lettres de l’enseigne</h2>
+      <p id="triage-title"></p>
+      <div id="triage-keys" class="triage-keys"></div>
+      <p class="muted"><span id="triage-range">Touches 1–6</span> pour cocher, ⏎ pour valider, 0 si aucune lettre n’est lisible, S pour passer, ← pour revenir, Échap pour quitter.</p>
+      <p id="triage-error" class="error" hidden></p>
+      <div class="triage-actions">
+        <button type="button" id="triage-skip">Passer (S)</button>
+        <button type="button" id="triage-none">Aucune (0)</button>
+        <button type="button" id="triage-save">Valider ⏎</button>
+      </div>
+      <button type="button" id="triage-close">Quitter (Échap)</button>
+    </div>
+  </div>
+
 <script>
-  const state = { inbox: [], locations: [], history: [], selected: null, editing: null, slugDirty: false, nextDate: '' };
+  const state = { inbox: [], locations: [], history: [], en: [], picked: new Set(), newEn: [], selected: null, editing: null, slugDirty: false, nextDate: '' };
 
   function slugify(input) {
     return input
@@ -294,6 +380,7 @@
     state.inbox = data.inbox;
     state.locations = data.locations;
     state.history = data.history;
+    state.en = data.en || [];
     state.nextDate = data.nextDate;
     document.getElementById('stats').textContent =
       `${data.postCount} architypes publiés · ${data.inbox.length} en attente`;
@@ -302,6 +389,8 @@
     renderInbox();
     renderLocations();
     renderHistory();
+    renderEnChips();
+    updateTriageButton();
   }
 
   function renderInbox() {
@@ -327,7 +416,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'history-item' + (state.editing === item.dirName ? ' selected' : '');
-      btn.innerHTML = `<span class="history-title">${escapeHtml(item.title)}</span><span class="history-date">${escapeHtml(item.date)}</span>`;
+      btn.innerHTML = `<span class="history-title">${escapeHtml(item.title)}</span>${item.hasEn ? '' : '<span class="todo-dot" title="Lettres à classer"></span>'}<span class="history-date">${escapeHtml(item.date)}</span>`;
       btn.addEventListener('click', () => loadPostForEdit(item.dirName));
       el.appendChild(btn);
     }
@@ -343,6 +432,10 @@
     document.getElementById('title').value = '';
     document.getElementById('slug').value = '';
     document.getElementById('caption').value = '';
+    state.picked = new Set();
+    state.newEn = [];
+    hideNewEn();
+    renderEnChips();
     updateFormMode();
     updateSubmitEnabled();
     fillCaptionHint(filename);
@@ -393,6 +486,10 @@
     document.getElementById('date').value = data.date;
     document.getElementById('time').value = data.time;
     document.getElementById('caption').value = data.caption;
+    state.picked = new Set(data.en || []);
+    state.newEn = [];
+    hideNewEn();
+    renderEnChips();
 
     updateTitleHint();
     updateFormMode();
@@ -480,6 +577,7 @@
   });
 
   document.addEventListener('keydown', (e) => {
+    if (!document.getElementById('triage').hidden) return;
     if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
       e.preventDefault();
       submitPost();
@@ -497,6 +595,10 @@
     state.slugDirty = false;
     state.selected = null;
     state.editing = null;
+    state.picked = new Set();
+    state.newEn = [];
+    hideNewEn();
+    renderEnChips();
     updateTitleHint();
     updateFormMode();
     updateSubmitEnabled();
@@ -522,6 +624,8 @@
       date: document.getElementById('date').value,
       time: document.getElementById('time').value,
       caption: document.getElementById('caption').value,
+      en: [...state.picked],
+      newEn: state.newEn,
       deSlug: locVal === '__new__' ? '' : locVal,
       newLocation: locVal === '__new__'
         ? { city: document.getElementById('new-city').value.trim(), countryCode: document.getElementById('new-cc').value.trim() }
@@ -557,6 +661,208 @@
       errEl.hidden = false;
     }
   }
+
+  function renderEnChips() {
+    const sel = document.getElementById('en-select');
+    sel.innerHTML = '<option value="">— ajouter une famille —</option>';
+    for (const st of state.en) {
+      if (state.picked.has(st.slug)) continue;
+      const opt = document.createElement('option');
+      opt.value = st.slug;
+      opt.textContent = st.title;
+      sel.appendChild(opt);
+    }
+    const newOpt = document.createElement('option');
+    newOpt.value = '__new__';
+    newOpt.textContent = '+ Nouvelle famille…';
+    sel.appendChild(newOpt);
+    sel.value = document.getElementById('new-en').hidden ? '' : '__new__';
+
+    const el = document.getElementById('en-chips');
+    el.innerHTML = '';
+    const entries = [
+      ...state.en.filter((st) => state.picked.has(st.slug)).map((st) => ({ label: st.title, remove: () => state.picked.delete(st.slug) })),
+      ...state.newEn.map((title) => ({ label: `${title} (nouvelle)`, remove: () => { state.newEn = state.newEn.filter((t) => t !== title); } })),
+    ];
+    for (const entry of entries) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip';
+      btn.setAttribute('aria-pressed', 'true');
+      btn.setAttribute('aria-label', `Retirer ${entry.label}`);
+      btn.innerHTML = `${escapeHtml(entry.label)}<span class="remove" aria-hidden="true">×</span>`;
+      btn.addEventListener('click', () => { entry.remove(); renderEnChips(); });
+      el.appendChild(btn);
+    }
+  }
+
+  function hideNewEn() {
+    document.getElementById('new-en').hidden = true;
+    document.getElementById('new-en-title').value = '';
+  }
+
+  function addNewEn() {
+    const input = document.getElementById('new-en-title');
+    const title = input.value.trim();
+    const slug = slugify(title);
+    if (!slug) { input.focus(); return; }
+    const existing = state.en.find((st) => st.slug === slug);
+    if (existing) {
+      state.picked.add(existing.slug);
+    } else if (!state.newEn.some((t) => slugify(t) === slug)) {
+      state.newEn.push(title);
+    }
+    hideNewEn();
+    renderEnChips();
+  }
+
+  document.getElementById('en-select').addEventListener('change', (e) => {
+    const value = e.target.value;
+    if (value === '__new__') {
+      document.getElementById('new-en').hidden = false;
+      document.getElementById('new-en-title').focus();
+      return;
+    }
+    hideNewEn();
+    if (value) state.picked.add(value);
+    renderEnChips();
+  });
+  document.getElementById('new-en-add').addEventListener('click', addNewEn);
+  document.getElementById('new-en-title').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); addNewEn(); }
+  });
+
+  const triage = { queue: [], index: 0, picked: new Set(), skipped: new Set() };
+
+  function todoList() {
+    return state.history.filter((h) => !h.hasEn);
+  }
+
+  function updateTriageButton() {
+    const n = todoList().length;
+    const btn = document.getElementById('triage-open');
+    btn.hidden = n === 0;
+    btn.textContent = `Classer les lettres (${n})`;
+  }
+
+  function triageCurrent() { return triage.queue[triage.index]; }
+
+  function renderTriage() {
+    const cur = triageCurrent();
+    const done = !cur;
+    document.getElementById('triage-photo').style.visibility = done ? 'hidden' : 'visible';
+    document.getElementById('triage-save').disabled = done;
+    document.getElementById('triage-none').disabled = done;
+    document.getElementById('triage-skip').disabled = done;
+    document.getElementById('triage-error').hidden = true;
+
+    if (done) {
+      document.getElementById('triage-title').textContent = 'Tout est classé, ou passé pour cette session.';
+      document.getElementById('triage-progress').textContent = '';
+      document.getElementById('triage-keys').innerHTML = '';
+      return;
+    }
+
+    document.getElementById('triage-photo').src = `/api/post-photo/${encodeURIComponent(cur.dirName)}`;
+    document.getElementById('triage-title').textContent = cur.title;
+    document.getElementById('triage-progress').textContent =
+      `${triage.index + 1} / ${triage.queue.length} à classer`;
+
+    document.getElementById('triage-range').textContent = `Touches 1–${Math.min(9, state.en.length)}`;
+    const keys = document.getElementById('triage-keys');
+    keys.innerHTML = '';
+    state.en.forEach((st, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip';
+      btn.innerHTML = `${i < 9 ? `<kbd>${i + 1}</kbd>` : ''}${escapeHtml(st.title)}`;
+      btn.setAttribute('aria-pressed', String(triage.picked.has(st.slug)));
+      btn.addEventListener('click', () => toggleTriage(st.slug));
+      keys.appendChild(btn);
+    });
+  }
+
+  function toggleTriage(slug) {
+    if (triage.picked.has(slug)) triage.picked.delete(slug); else triage.picked.add(slug);
+    renderTriage();
+  }
+
+  function openTriage() {
+    triage.queue = todoList().filter((h) => !triage.skipped.has(h.dirName));
+    triage.index = 0;
+    triage.picked = new Set();
+    document.getElementById('triage').hidden = false;
+    document.body.style.overflow = 'hidden';
+    renderTriage();
+  }
+
+  function closeTriage() {
+    document.getElementById('triage').hidden = true;
+    document.body.style.overflow = '';
+    fetchState();
+  }
+
+  function advanceTriage() {
+    triage.index += 1;
+    triage.picked = new Set();
+    renderTriage();
+  }
+
+  async function saveTriage(en) {
+    const cur = triageCurrent();
+    if (!cur) return;
+    try {
+      const res = await fetch(`/api/post/${encodeURIComponent(cur.dirName)}/en`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ en }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Erreur inconnue.');
+      cur.hasEn = true;
+      cur.en = data.en;
+      advanceTriage();
+    } catch (err) {
+      const errEl = document.getElementById('triage-error');
+      errEl.textContent = err.message;
+      errEl.hidden = false;
+    }
+  }
+
+  function skipTriage() {
+    const cur = triageCurrent();
+    if (!cur) return;
+    triage.skipped.add(cur.dirName);
+    advanceTriage();
+  }
+
+  function backTriage() {
+    if (triage.index === 0) return;
+    triage.index -= 1;
+    const cur = triageCurrent();
+    triage.picked = new Set(cur.en || []);
+    renderTriage();
+  }
+
+  document.getElementById('triage-open').addEventListener('click', openTriage);
+  document.getElementById('triage-close').addEventListener('click', closeTriage);
+  document.getElementById('triage-skip').addEventListener('click', skipTriage);
+  document.getElementById('triage-none').addEventListener('click', () => saveTriage([]));
+  document.getElementById('triage-save').addEventListener('click', () => {
+    if (triage.picked.size) saveTriage([...triage.picked]); else skipTriage();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (document.getElementById('triage').hidden) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const n = parseInt(e.key, 10);
+    if (n >= 1 && n <= Math.min(9, state.en.length)) { e.preventDefault(); toggleTriage(state.en[n - 1].slug); return; }
+    if (e.key === '0') { e.preventDefault(); saveTriage([]); return; }
+    if (e.key === 'Enter') { e.preventDefault(); document.getElementById('triage-save').click(); return; }
+    if (e.key === 's' || e.key === 'S') { e.preventDefault(); skipTriage(); return; }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); backTriage(); return; }
+    if (e.key === 'Escape') { e.preventDefault(); closeTriage(); }
+  });
 
   fetchState();
 </script>

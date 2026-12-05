@@ -1,10 +1,22 @@
 {{ define "main" }}
-	<div class="taxonomy-index">
-		<h1>{{ .Title }}</h1>
-		<ul>
-			{{ range .Data.Terms.Alphabetical }}
-				<li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a> <span>({{ .Count }})</span></li>
-			{{ end }}
-		</ul>
-	</div>
+	{{ if eq .Data.Plural "en" }}
+		<header class="page-head page-head--index">
+			<p class="eyebrow">{{ .Params.eyebrow }}</p>
+			<h1 class="page-head__title" style="--len: {{ strings.RuneCount .Title }}">{{ .Title }}</h1>
+			<p class="lead">{{ .Params.lead | markdownify }}</p>
+		</header>
+		<section class="section section--flush">
+			{{ partial "en.html" . }}
+		</section>
+	{{ else }}
+		{{ $n := len site.Taxonomies.de }}
+		<header class="page-head page-head--index">
+			<p class="eyebrow">{{ .Params.eyebrow }}</p>
+			<h1 class="page-head__title" style="--len: {{ strings.RuneCount .Title }}">{{ .Title }}</h1>
+			<p class="lead">{{ partial "fill.html" (dict "text" .Params.lead "vars" (dict "n" $n)) | markdownify }}</p>
+		</header>
+		<section class="section section--flush">
+			{{ partial "places.html" . }}
+		</section>
+	{{ end }}
 {{ end }}

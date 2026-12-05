@@ -3,6 +3,8 @@ title: "Pâtisserie Riss (Strasbourg)"
 date: 2026-12-08T15:00:00Z
 de:
   - "strasbourg-fr"
+en:
+  - "empattement"
 slug: "patisserie-riss-strasbourg"
 ---
 

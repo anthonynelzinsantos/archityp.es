@@ -3,6 +3,8 @@ title: "Station coiffure (Lyon)"
 date: 2025-09-21T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "station-coiffure-lyon"
 ---
 

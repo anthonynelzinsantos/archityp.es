@@ -1,0 +1,31 @@
+<div class="families">
+	{{ range (partial "en-ordered.html") }}
+		{{ $term := .Page }}
+		{{ $pool := .Pages.ByDate.Reverse }}
+		{{ with $term.Params.cover }}{{ $pool = union (where $term.Pages "Slug" .) $pool }}{{ end }}
+		{{ $first := slice }}
+		{{ $later := slice }}
+		{{ $seen := newScratch }}
+		{{ range $pool }}
+			{{ if .Resources.GetMatch "feature.*" }}
+				{{ $city := delimit (.Params.de | default slice) "," }}
+				{{ $n := $seen.Get $city | default 0 }}
+				{{ if lt $n 2 }}
+					{{ $first = $first | append . }}
+					{{ $seen.Set $city (add $n 1) }}
+				{{ else }}
+					{{ $later = $later | append . }}
+				{{ end }}
+			{{ end }}
+		{{ end }}
+		<section class="family">
+			<div class="family__body">
+				<h2 class="family__name"><a href="{{ $term.RelPermalink }}" title="{{ i18n "architypes_count" .Count }}" aria-label="{{ i18n "family.aria" (dict "Family" $term.Title "Total" (i18n "architypes_count" .Count)) }}"><span>{{ $term.Title }}</span><sub class="family__count">{{ .Count }}</sub></a></h2>
+				{{ with $term.Params.description }}<p class="family__desc">{{ . }}</p>{{ end }}
+			</div>
+			<div class="family__strip" data-gallery>
+				{{ range append $later $first }}{{ partial "loop.html" . }}{{ end }}
+			</div>
+		</section>
+	{{ end }}
+</div>

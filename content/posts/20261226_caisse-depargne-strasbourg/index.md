@@ -3,6 +3,8 @@ title: "Caisse d’épargne (Strasbourg)"
 date: 2026-12-26T15:00:00Z
 de:
   - "strasbourg-fr"
+en:
+  - "manuaire"
 slug: "caisse-depargne-strasbourg"
 ---
 

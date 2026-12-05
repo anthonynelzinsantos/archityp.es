@@ -3,6 +3,8 @@ title: "Boucherie charcuterie Macé (Toulon)"
 date: 2025-10-07T15:00:00Z
 de:
   - "toulon-fr"
+en:
+  - "scripte"
 slug: "boucherie-charcuterie-mace-toulon"
 ---
 

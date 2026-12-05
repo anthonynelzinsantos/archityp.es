@@ -3,6 +3,8 @@ title: "Momo coiffure (Lyon)"
 date: 2025-12-10T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "fantaisiste"
 slug: "momo-coiffure-lyon"
 ---
 

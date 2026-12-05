@@ -1,0 +1,19 @@
+{{ $plural := "" }}
+{{ if or (eq .Kind "term") (eq .Kind "taxonomy") }}{{ $plural = .Data.Plural }}{{ end }}
+{{ $here := "" }}
+{{ if eq .Section "tous" }}{{ $here = "tous" }}
+{{ else if eq $plural "de" }}{{ $here = "villes" }}
+{{ else if eq $plural "en" }}{{ $here = "familles" }}
+{{ else if eq .Section "caracteres" }}{{ $here = "caracteres" }}
+{{ else if eq .Type "about" }}{{ $here = "about" }}
+{{ end }}
+<header class="topbar">
+	<a class="wordmark" href="{{ "/" | relLangURL }}" aria-label="{{ i18n "wordmark" }}">Archi<span>types</span></a>
+	<nav class="topnav" aria-label="{{ i18n "nav.label" }}">
+		<a href="{{ "/tous/" | relLangURL }}"{{ if eq $here "tous" }} aria-current="page"{{ end }}>{{ i18n "nav.tous" }}</a>
+		<a href="{{ "/de/" | relLangURL }}"{{ if eq $here "villes" }} aria-current="page"{{ end }}>{{ (site.GetPage "/de").Title }}</a>
+		{{ if site.Taxonomies.en }}<a href="{{ "/en/" | relLangURL }}"{{ if eq $here "familles" }} aria-current="page"{{ end }}>{{ (site.GetPage "/en").Title }}</a>{{ end }}
+		{{ with site.GetPage "/caracteres" }}{{ if .RegularPages }}<a href="{{ "/caracteres/" | relLangURL }}"{{ if eq $here "caracteres" }} aria-current="page"{{ end }}>{{ .Title }}</a>{{ end }}{{ end }}
+		<a class="about" href="{{ "/about/" | relLangURL }}"{{ if eq $here "about" }} aria-current="page"{{ end }}>{{ (site.GetPage "/about").Title }}</a>
+	</nav>
+</header>

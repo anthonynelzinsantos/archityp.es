@@ -3,6 +3,8 @@ title: "Café de l’Ouest (Saint-Malo)"
 date: 2025-07-22T15:00:00Z
 de:
   - "saint-malo-fr"
+en:
+  - "lineale"
 slug: "cafe-de-louest-saint-malo"
 ---
 

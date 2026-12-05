@@ -3,6 +3,8 @@ title: "Éts Raymond Alline (Le Mans)"
 date: 2026-03-13T16:00:34Z
 de:
   - "le-mans-fr"
+en:
+  - "lineale"
 slug: "ets-raymond-alline-le-mans"
 ---
 

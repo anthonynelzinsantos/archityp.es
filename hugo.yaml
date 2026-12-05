@@ -1,5 +1,5 @@
 baseURL: "https://archityp.es/"
-languageCode: "fr-FR"
+locale: "fr-FR"
 defaultContentLanguage: "fr"
 title: "Architypes"
 theme: "architypes"
@@ -15,14 +15,18 @@ params:
         - banner.jpg
     mainSections:
         - "posts"
+    mapStyle: "https://tiles.openfreemap.org/styles/positron"
+    me:
+        - "https://mastodon.social/@architypes"
 
 markup:
-    markup.goldmark:
-        markup.goldmark.renderer:
+    goldmark:
+        renderer:
             unsafe: true
 
 taxonomies:
   de: de
+  en: en
 
 permalinks:
     page:

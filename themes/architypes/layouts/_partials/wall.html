@@ -1,0 +1,65 @@
+{{ $pages := .pages }}
+{{ $kind := .kind }}
+{{ $term := .term | default "" }}
+
+{{ $de := newScratch }}
+{{ $en := newScratch }}
+{{ range $pages }}
+	{{ range .Params.de }}{{ $de.Add . 1 }}{{ end }}
+	{{ range .Params.en }}{{ $en.Add . 1 }}{{ end }}
+{{ end }}
+{{ $deCounts := $de.Values | default dict }}
+{{ $enCounts := $en.Values | default dict }}
+
+<div class="wall-bar" data-wall-bar data-kind="{{ $kind }}" data-term="{{ $term }}" data-singular="{{ i18n "architype" 1 }}" data-plural="{{ i18n "architype" 2 }}">
+	<p class="wall-count"><output data-wall-count>{{ len $pages }}</output> <span data-wall-label>{{ i18n "architype" (len $pages) }}</span></p>
+
+	<label class="wall-field">
+		<span>{{ i18n "wall.city" }}</span>
+		<select data-facet="de" aria-label="{{ i18n "wall.city_aria" }}">
+			<option value="{{ if ne $kind "en" }}{{ "/tous/" | relLangURL }}{{ end }}"{{ if eq $kind "all" }} selected{{ end }}>{{ i18n "wall.all_cities" }}</option>
+			{{ $countries := slice }}
+			{{ range site.Taxonomies.de.Alphabetical }}
+				{{ if or (eq $kind "de") (index $deCounts .Name) }}{{ $countries = $countries | append (.Page.Params.pays | default "") }}{{ end }}
+			{{ end }}
+			{{ range sort ($countries | uniq) }}
+				{{ $country := . }}
+				{{ with $country }}<optgroup label="{{ . }}">{{ end }}
+				{{ range site.Taxonomies.de.Alphabetical }}
+					{{ $slug := .Name }}
+					{{ if and (eq (.Page.Params.pays | default "") $country) (or (eq $kind "de") (index $deCounts $slug)) }}
+						{{ $n := cond (eq $kind "en") (index $deCounts $slug) .Count }}
+						<option value="{{ if ne $kind "en" }}{{ .Page.RelPermalink }}{{ else }}{{ $slug }}{{ end }}"{{ if and (eq $kind "de") (eq $slug $term) }} selected{{ end }}>{{ partial "place-name.html" .Page.Title }} ({{ $n }})</option>
+					{{ end }}
+				{{ end }}
+				{{ if $country }}</optgroup>{{ end }}
+			{{ end }}
+		</select>
+	</label>
+
+	{{ if site.Taxonomies.en }}
+	<div class="wall-chips" role="group" aria-label="{{ i18n "wall.family_aria" }}">
+		<span class="wall-chips__label">{{ i18n "wall.family" }}</span>
+		{{ if or (eq $kind "en") (eq $kind "all") }}
+			<a href="{{ "/tous/" | relLangURL }}"{{ if eq $kind "all" }} aria-current="page"{{ end }}>{{ i18n "wall.all" }}</a>
+			{{ range (partial "en-ordered.html") }}
+				<a href="{{ .Page.RelPermalink }}"{{ if eq .Name $term }} aria-current="page"{{ end }}>{{ .Page.Title }} <sup>{{ .Count }}</sup></a>
+			{{ end }}
+		{{ else }}
+			<button type="button" data-facet="en" data-value="" aria-pressed="true">{{ i18n "wall.all" }}</button>
+			{{ range (partial "en-ordered.html") }}
+				{{ $n := index $enCounts .Name }}
+				{{ if $n }}
+					<button type="button" data-facet="en" data-value="{{ .Name }}" aria-pressed="false">{{ .Page.Title }} <sup>{{ $n }}</sup></button>
+				{{ end }}
+			{{ end }}
+		{{ end }}
+	</div>
+	{{ end }}
+</div>
+
+<div class="grid" data-gallery data-wall-grid>
+	{{ range $pages.ByDate.Reverse }}
+		{{ partial "loop.html" . }}
+	{{ end }}
+</div>

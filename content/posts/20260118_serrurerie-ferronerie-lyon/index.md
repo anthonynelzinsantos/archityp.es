@@ -3,6 +3,8 @@ title: "Serrurerie ferronerie (Lyon)"
 date: 2026-01-18T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "empattement"
 slug: "serrurerie-ferronerie-lyon"
 ---
 

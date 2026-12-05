@@ -1,0 +1,32 @@
+{{ define "main" }}
+	{{ $parts := split (printf "\n%s" (strings.TrimSpace .RawContent)) "\n## " }}
+	{{ $intro := strings.TrimSpace (index $parts 0) }}
+	{{ $sections := after 1 $parts }}
+
+	<header class="page-head page-head--wall">
+		<h1 class="page-head__title" style="--len: {{ strings.RuneCount .Title }}">{{ .Title }}</h1>
+		{{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+	</header>
+
+	<div class="licences" data-licences>
+		{{ with $intro }}<div class="licences__intro">{{ $.RenderString (dict "display" "block") . }}</div>{{ end }}
+		<nav class="licences__switch" aria-label="{{ i18n "licences.switch" }}">
+			{{ range $sections }}
+				{{ $title := strings.TrimSpace (index (split . "\n") 0) }}
+				<a href="#{{ anchorize $title }}" data-licence-tab>{{ $title | markdownify }}</a>
+			{{ end }}
+		</nav>
+		{{ range $sections }}
+			{{ $lines := split . "\n" }}
+			{{ $title := strings.TrimSpace (index $lines 0) }}
+			<section class="licences__panel" id="{{ anchorize $title }}" aria-labelledby="{{ anchorize $title }}-title" data-licence-panel>
+				<h2 id="{{ anchorize $title }}-title">{{ $title | markdownify }}</h2>
+				{{ $.RenderString (dict "display" "block") (delimit (after 1 $lines) "\n") }}
+			</section>
+		{{ end }}
+	</div>
+
+	{{ with resources.Get "js/licences.js" | minify | fingerprint }}
+		<script src="{{ .RelPermalink }}" defer></script>
+	{{ end }}
+{{ end }}

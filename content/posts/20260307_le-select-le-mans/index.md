@@ -3,6 +3,8 @@ title: "Le Sélect (Le Mans)"
 date: 2026-03-07T16:00:45Z
 de:
   - "le-mans-fr"
+en:
+  - "fantaisiste"
 slug: "le-select-le-mans"
 ---
 

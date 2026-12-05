@@ -3,6 +3,9 @@ title: "Taverne Kohler-Rehm (Strasbourg)"
 date: 2027-01-13T15:00:00Z
 de:
   - "strasbourg-fr"
+en:
+  - "scripte"
+  - "manuaire"
 slug: "taverne-kohler-rehm-strasbourg"
 ---
 

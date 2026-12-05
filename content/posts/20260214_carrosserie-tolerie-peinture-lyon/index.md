@@ -3,6 +3,8 @@ title: "Carrosserie Tolerie Peinture (Lyon)"
 date: 2026-02-14T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "carrosserie-tolerie-peinture-lyon"
 ---
 

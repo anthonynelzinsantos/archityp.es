@@ -1,0 +1,57 @@
+skip: "Aller au contenu"
+close: "Fermer"
+wordmark: "Architypes, accueil"
+back_home: "Retour à l’accueil"
+marquee:
+  label: "Derniers architypes"
+  pause: "Mettre en pause le défilement"
+  resume: "Reprendre le défilement"
+nav:
+  label: "Navigation principale"
+  tous: "Architypes"
+architype:
+  one: "architype"
+  other: "architypes"
+architypes_count:
+  one: "{{ .Count }} architype"
+  other: "{{ .Count }} architypes"
+tile: "Navigate to {{ .Title }} page"
+credits: "Crédits de la photo"
+credit: 'Image <a href="https://anthonynelzinsantos.com/">Anthony Nelzin-Santos</a> (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">CC BY-NC-SA 4.0</a>).'
+keys:
+  pointer: "Naviguez avec <kbd>⏴</kbd> <kbd>⏵</kbd> · Cliquez pour (dé)zoomer et explorer · Fermez avec <kbd>esc</kbd>"
+  touch: "Balayez pour parcourir, vers le bas pour fermer, touchez la photo pour l’agrandir."
+chip:
+  city: "Tous les architypes de {{ .City }}"
+  family: "Tous les architypes en lettres {{ .Family }}"
+wall:
+  city: "Ville"
+  city_aria: "Filtrer par ville"
+  all_cities: "Toutes les villes"
+  family: "Famille"
+  family_aria: "Filtrer par famille"
+  all: "Toutes"
+family:
+  aria: "{{ .Family }}, {{ .Total }}"
+typeface:
+  after: "D’après"
+  cta: "Découvrir ce caractère"
+font:
+  specimens: "Spécimens"
+  glyphs: "Table des caractères"
+  glyphs_hint: "Survolez ou touchez un caractère pour l’agrandir."
+  licenses: "Licences"
+  inspired: "Inspiré par"
+  buy: "Acheter"
+  license_buy: "Acheter · {{ .Price }}"
+  terms: "Lire la licence complète"
+licences:
+  switch: "Choisir une licence"
+map:
+  europe: "Carte d’Europe des villes où des architypes ont été photographiés"
+  city: "Carte de {{ .City }}"
+  windows: "Utilisez Ctrl + molette pour zoomer la carte"
+  mac: "Utilisez ⌘ + molette pour zoomer la carte"
+  mobile: "Utilisez deux doigts pour déplacer la carte"
+  zoom_in: "Zoom avant"
+  zoom_out: "Zoom arrière"

@@ -3,6 +3,8 @@ title: "Caves du centre (Toulon)"
 date: 2025-10-03T15:00:00Z
 de:
   - "toulon-fr"
+en:
+  - "scripte"
 slug: "caves-du-centre-toulon"
 ---
 

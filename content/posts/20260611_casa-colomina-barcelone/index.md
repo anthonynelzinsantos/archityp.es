@@ -3,6 +3,8 @@ title: "Casa Colomina (Barcelone)"
 date: 2026-06-11T15:00:00Z
 de:
   - "barcelone-es"
+en:
+  - "empattement"
 slug: "casa-colomina-barcelone"
 ---
 

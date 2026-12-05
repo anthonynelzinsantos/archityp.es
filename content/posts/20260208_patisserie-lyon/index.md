@@ -3,6 +3,8 @@ title: "Pâtisserie (Lyon)"
 date: 2026-02-08T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "patisserie-lyon"
 ---
 

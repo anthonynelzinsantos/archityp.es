@@ -1,0 +1,23 @@
+<div class="typeface-list">
+	{{ range (site.GetPage "/caracteres").RegularPages }}
+		{{ $face := . }}
+		{{ $src := index (first 1 (where site.RegularPages "Slug" .Params.inspired_by)) 0 }}
+		<article class="typeface">
+			{{ with .Resources.GetMatch "feature.*" }}
+				{{ $s := .Fill "480x480" }}
+				<figure class="typeface__photo">
+					<a href="{{ $face.RelPermalink }}" tabindex="-1" aria-hidden="true">
+						<img loading="lazy" alt="" width="{{ $s.Width }}" height="{{ $s.Height }}" src="{{ $s.RelPermalink }}" srcset="{{ $s.RelPermalink }} 480w, {{ (.Fill "960x960").RelPermalink }} 960w" sizes="(min-width: 900px) 18vw, 40vw">
+					</a>
+				</figure>
+			{{ end }}
+			<div class="typeface__body">
+				<p class="typeface__status"><span>{{ $face.Params.status }}</span>{{ with $face.Params.release }} <time>{{ . }}</time>{{ end }}</p>
+				<h3 class="typeface__name">{{ $face.Title }}</h3>
+				{{ with $face.Description }}<p class="typeface__blurb">{{ . }}</p>{{ end }}
+				{{ with $src }}<p class="typeface__origin">{{ i18n "typeface.after" }} <a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}
+				<p class="typeface__cta"><a href="{{ $face.RelPermalink }}">{{ i18n "typeface.cta" }}</a></p>
+			</div>
+		</article>
+	{{ end }}
+</div>

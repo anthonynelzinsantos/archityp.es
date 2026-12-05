@@ -3,6 +3,8 @@ title: "Zuem Maïkäfer (Strasbourg)"
 date: 2026-12-17T15:00:00Z
 de:
   - "strasbourg-fr"
+en:
+  - "manuaire"
 slug: "zuem-maikafer-strasbourg"
 ---
 

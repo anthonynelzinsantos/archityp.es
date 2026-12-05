@@ -3,6 +3,8 @@ title: "La renaissance (Lyon)"
 date: 2025-06-19T15:30:00Z
 de:
   - "lyon-fr"
+en:
+  - "scripte"
 slug: "la-renaissance-lyon"
 ---
 

@@ -3,6 +3,8 @@ title: "Retouches couture Nelly (Lyon)"
 date: 2025-11-16T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "retouches-couture-nelly-lyon"
 ---
 

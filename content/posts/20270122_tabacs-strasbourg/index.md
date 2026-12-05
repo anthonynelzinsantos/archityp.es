@@ -3,6 +3,8 @@ title: "Tabacs (Strasbourg)"
 date: 2027-01-22T15:00:00Z
 de:
   - "strasbourg-fr"
+en:
+  - "lineale"
 slug: "tabacs-strasbourg"
 ---
 

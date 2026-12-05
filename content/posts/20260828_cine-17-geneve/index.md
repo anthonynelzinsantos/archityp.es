@@ -3,6 +3,8 @@ title: "Ciné 17 (Genève)"
 date: 2026-08-28T15:00:00Z
 de:
   - "geneve-ch"
+en:
+  - "scripte"
 slug: "cine-17-geneve"
 ---
 

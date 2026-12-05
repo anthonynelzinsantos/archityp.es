@@ -23,6 +23,7 @@ const { execFileSync } = require('node:child_process');
 const ROOT = path.resolve(__dirname, '..', '..');
 const POSTS_DIR = path.join(ROOT, 'content', 'posts');
 const DE_DIR = path.join(ROOT, 'content', 'de');
+const EN_DIR = path.join(ROOT, 'content', 'en');
 const INBOX_DIR = path.join(ROOT, '_inbox');
 const THUMB_DIR = path.join(INBOX_DIR, '.thumbs');
 const WEB_DIR = path.join(__dirname, 'web');
@@ -133,6 +134,23 @@ function listLocations() {
     .sort((a, b) => a.title.localeCompare(b.title));
 }
 
+function listEn() {
+  if (!fs.existsSync(EN_DIR)) return [];
+  return fs
+    .readdirSync(EN_DIR, { withFileTypes: true })
+    .filter((e) => e.isDirectory())
+    .map((e) => {
+      let title = e.name;
+      try {
+        const text = fs.readFileSync(path.join(EN_DIR, e.name, '_index.md'), 'utf8');
+        const t = text.match(/^title:\s*"?(.*?)"?\s*$/m);
+        if (t) title = t[1];
+      } catch {}
+      return { slug: e.name, title };
+    })
+    .sort((a, b) => a.title.localeCompare(b.title, 'fr'));
+}
+
 const IMAGE_RE = /\.(jpe?g|png|heic|tiff?)$/i;
 
 function listInbox() {
@@ -152,6 +170,7 @@ function parseFrontMatter(text) {
   const dateM = text.match(/^date:\s*(\S+)\s*$/m);
   const deBlockM = text.match(/^de:\n((?:\s*-\s*"[^"]*"\n?)+)/m);
   const bodyM = text.match(/^---\s*\n[\s\S]*?\n---\s*\n([\s\S]*)$/);
+  const enM = text.match(/^en:(?:[ \t]*\[\][ \t]*|[ \t]*\n((?:[ \t]*-[ \t]*"[^"]*"[ \t]*\n?)+))/m);
 
   let de = '';
   if (deBlockM) {
@@ -159,10 +178,16 @@ function parseFrontMatter(text) {
     if (first) de = first[1];
   }
 
+  let en = null;
+  if (enM) {
+    en = enM[1] ? [...enM[1].matchAll(/"([^"]*)"/g)].map((m) => m[1]) : [];
+  }
+
   return {
     title: titleM ? titleM[1].replace(/\\"/g, '"').replace(/\\\\/g, '\\') : '',
     date: dateM ? dateM[1] : '',
     de,
+    en,
     body: bodyM ? bodyM[1].trim() : '',
   };
 }
@@ -176,14 +201,16 @@ function listPosts() {
     .map((e) => {
       let title = e.name;
       let date = '';
+      let en = null;
       try {
         const parsed = parseFrontMatter(fs.readFileSync(path.join(POSTS_DIR, e.name, 'index.md'), 'utf8'));
         title = parsed.title || title;
         date = parsed.date;
+        en = parsed.en;
       } catch {
         // no index.md — still list the folder so it isn't silently invisible
       }
-      return { dirName: e.name, title, date: date.slice(0, 10) };
+      return { dirName: e.name, title, date: date.slice(0, 10), hasEn: en !== null, en: en || [] };
     })
     .sort((a, b) => (a.dirName < b.dirName ? 1 : a.dirName > b.dirName ? -1 : 0));
 }
@@ -218,6 +245,7 @@ function getPost(dirName) {
     de: parsed.de,
     date: dateMatch ? dateMatch[1] : parsed.date.slice(0, 10),
     time: dateMatch ? dateMatch[2] : '15:00',
+    en: parsed.en || [],
     caption: parsed.body,
   };
 }
@@ -227,15 +255,15 @@ function thumbPathFor(cacheKey) {
   return path.join(THUMB_DIR, hash + '.jpg');
 }
 
-function ensureThumb(sourcePath, cacheKey) {
-  const thumb = thumbPathFor(cacheKey);
+function ensureThumb(sourcePath, cacheKey, size = 480) {
+  const thumb = thumbPathFor(size === 480 ? cacheKey : `${cacheKey}@${size}`);
   const srcStat = fs.statSync(sourcePath);
   if (fs.existsSync(thumb) && fs.statSync(thumb).mtimeMs >= srcStat.mtimeMs) {
     return thumb;
   }
   fs.mkdirSync(THUMB_DIR, { recursive: true });
   fs.copyFileSync(sourcePath, thumb);
-  execFileSync('sips', ['-Z', '480', thumb], { stdio: 'ignore' });
+  execFileSync('sips', ['-Z', String(size), thumb], { stdio: 'ignore' });
   return thumb;
 }
 
@@ -254,10 +282,25 @@ function commitPhoto(filename, destDir) {
 
 // --- post creation / editing ---------------------------------------------
 
+async function geocode(city, cc) {
+  try {
+    const q = new URLSearchParams({ q: city, countrycodes: cc, format: 'jsonv2', limit: '1', 'accept-language': 'fr' });
+    const res = await fetch(`https://nominatim.openstreetmap.org/search?${q}`, {
+      headers: { 'User-Agent': 'architypes-batch-editor/1.0' },
+      signal: AbortSignal.timeout(8000),
+    });
+    const hits = await res.json();
+    if (hits.length) {
+      return { lat: Math.round(parseFloat(hits[0].lat) * 1e4) / 1e4, lng: Math.round(parseFloat(hits[0].lon) * 1e4) / 1e4 };
+    }
+  } catch {}
+  return null;
+}
+
 // Resolves the "de" taxonomy slug to use: either an existing one picked from the
 // dropdown, or a brand new term created inline (same shape as new-post.sh's own
 // inline location creation).
-function resolveLocation(deSlug, newLocation) {
+async function resolveLocation(deSlug, newLocation) {
   let de = deSlug || '';
   if (newLocation && newLocation.city && newLocation.countryCode) {
     const cc = newLocation.countryCode.toLowerCase();
@@ -265,18 +308,36 @@ function resolveLocation(deSlug, newLocation) {
     de = `${slugify(newLocation.city)}-${cc}`;
     const termDir = path.join(DE_DIR, de);
     if (!fs.existsSync(termDir)) {
+      let pays = '';
+      try {
+        pays = new Intl.DisplayNames(['fr'], { type: 'region' }).of(cc.toUpperCase()) || '';
+      } catch {}
+      const coords = await geocode(newLocation.city, cc);
+      let fm = `---\ntitle: ${yamlQuote(`${newLocation.city} ${flagFor(cc)}`)}\n`;
+      if (pays) fm += `pays: ${yamlQuote(pays)}\n`;
+      if (coords) fm += `lat: ${coords.lat}\nlng: ${coords.lng}\n`;
+      fm += '---\n';
       fs.mkdirSync(termDir, { recursive: true });
-      fs.writeFileSync(
-        path.join(termDir, '_index.md'),
-        `---\ntitle: ${yamlQuote(`${newLocation.city} ${flagFor(cc)}`)}\n---\n`
-      );
+      fs.writeFileSync(path.join(termDir, '_index.md'), fm);
     }
   }
   return de;
 }
 
+function createEn(title) {
+  const clean = String(title || '').trim();
+  const slug = slugify(clean);
+  if (!slug) throw new HttpError(400, 'Nom de famille invalide.');
+  const dir = path.join(EN_DIR, slug);
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, '_index.md'), `---\ntitle: ${yamlQuote(clean)}\n---\n`);
+  }
+  return slug;
+}
+
 // Validates and normalizes the fields shared by create and edit.
-function parseCommonFields(body) {
+async function parseCommonFields(body) {
   const cleanTitle = (body.title || '').trim();
   if (!cleanTitle) throw new HttpError(400, 'Le titre est obligatoire.');
 
@@ -285,39 +346,73 @@ function parseCommonFields(body) {
   const stamp = `${body.date}T${cleanTime}:00Z`;
   const ymd = body.date.replace(/-/g, '');
 
-  const de = resolveLocation(body.deSlug, body.newLocation);
+  const de = await resolveLocation(body.deSlug, body.newLocation);
+
+  const known = new Set(listEn().map((x) => x.slug));
+  const picked = Array.isArray(body.en) ? body.en.filter((x) => known.has(x)) : [];
 
   const slug = (body.slug && body.slug.trim()) || slugify(cleanTitle);
   if (!slug) throw new HttpError(400, 'Impossible de déduire un slug.');
 
-  return { cleanTitle, stamp, ymd, de, slug, caption: body.caption };
+  for (const title of Array.isArray(body.newEn) ? body.newEn : []) {
+    const created = createEn(title);
+    if (!picked.includes(created)) picked.push(created);
+  }
+
+  return { cleanTitle, stamp, ymd, de, slug, caption: body.caption, picked };
 }
 
-function frontMatterFor(title, stamp, de, slug, caption) {
+const MANAGED_KEYS = new Set(['title', 'date', 'de', 'en', 'slug']);
+
+function extraFrontMatter(text) {
+  const m = text.match(/^---\n([\s\S]*?\n)---\n/);
+  if (!m) return '';
+  const blocks = [];
+  let cur = null;
+  for (const line of m[1].split('\n')) {
+    if (/^[A-Za-z_][\w-]*:/.test(line)) {
+      cur = { key: line.slice(0, line.indexOf(':')), lines: [line] };
+      blocks.push(cur);
+    } else if (cur && line.trim() !== '') {
+      cur.lines.push(line);
+    }
+  }
+  return blocks.filter((b) => !MANAGED_KEYS.has(b.key)).map((b) => b.lines.join('\n') + '\n').join('');
+}
+
+function enBlock(en) {
+  if (!en) return '';
+  if (!en.length) return 'en: []\n';
+  return 'en:\n' + en.map((x) => `  - ${yamlQuote(x)}\n`).join('');
+}
+
+function frontMatterFor(title, stamp, de, slug, caption, en, extra = '') {
   let fm = '---\n';
   fm += `title: ${yamlQuote(title)}\n`;
   fm += `date: ${stamp}\n`;
   if (de) fm += `de:\n  - ${yamlQuote(de)}\n`;
+  fm += enBlock(en);
+  fm += extra;
   fm += `slug: ${yamlQuote(slug)}\n`;
   fm += '---\n\n';
   fm += (caption || '').trim() + '\n';
   return fm;
 }
 
-function createPost(body) {
+async function createPost(body) {
   const { photoFilename } = body;
   assertSafeName(photoFilename);
   const srcPath = path.join(INBOX_DIR, photoFilename);
   if (!fs.existsSync(srcPath)) throw new HttpError(400, 'Photo introuvable dans _inbox.');
 
-  const { cleanTitle, stamp, ymd, de, slug, caption } = parseCommonFields(body);
+  const { cleanTitle, stamp, ymd, de, slug, caption, picked } = await parseCommonFields(body);
 
   const dirName = `${ymd}_${slug}`;
   const destDir = path.join(POSTS_DIR, dirName);
   if (fs.existsSync(destDir)) throw new HttpError(409, `${dirName} existe déjà.`);
 
   fs.mkdirSync(destDir, { recursive: true });
-  fs.writeFileSync(path.join(destDir, 'index.md'), frontMatterFor(cleanTitle, stamp, de, slug, caption));
+  fs.writeFileSync(path.join(destDir, 'index.md'), frontMatterFor(cleanTitle, stamp, de, slug, caption, picked.length ? picked : null));
   commitPhoto(photoFilename, destDir);
 
   return { ok: true, dirName, deSlug: de, nextDate: nextDate() };
@@ -325,14 +420,19 @@ function createPost(body) {
 
 // Rewrites an existing post's metadata. Renames its folder if the date/slug changed
 // (carrying feature.jpg along automatically) but never touches the photo itself.
-function updatePost(dirName, body) {
+async function updatePost(dirName, body) {
   assertSafeName(dirName);
   const oldDir = path.join(POSTS_DIR, dirName);
   if (!fs.existsSync(oldDir) || !fs.statSync(oldDir).isDirectory()) {
     throw new HttpError(404, 'Architype introuvable.');
   }
 
-  const { cleanTitle, stamp, ymd, de, slug, caption } = parseCommonFields(body);
+  const { cleanTitle, stamp, ymd, de, slug, caption, picked } = await parseCommonFields(body);
+
+  const existingText = fs.readFileSync(path.join(oldDir, 'index.md'), 'utf8');
+  const existing = parseFrontMatter(existingText);
+  const extra = extraFrontMatter(existingText);
+  const en = picked.length ? picked : existing.en && existing.en.length === 0 ? [] : null;
 
   const newDirName = `${ymd}_${slug}`;
   const newDir = path.join(POSTS_DIR, newDirName);
@@ -341,9 +441,35 @@ function updatePost(dirName, body) {
     fs.renameSync(oldDir, newDir);
   }
 
-  fs.writeFileSync(path.join(newDir, 'index.md'), frontMatterFor(cleanTitle, stamp, de, slug, caption));
+  fs.writeFileSync(path.join(newDir, 'index.md'), frontMatterFor(cleanTitle, stamp, de, slug, caption, en, extra));
 
   return { ok: true, dirName: newDirName, deSlug: de, nextDate: nextDate() };
+}
+
+function setPostEn(dirName, en) {
+  assertSafeName(dirName);
+  const file = path.join(POSTS_DIR, dirName, 'index.md');
+  if (!fs.existsSync(file)) throw new HttpError(404, 'Architype introuvable.');
+
+  const known = new Set(listEn().map((x) => x.slug));
+  const clean = (Array.isArray(en) ? en : []).filter((x) => known.has(x));
+
+  const text = fs.readFileSync(file, 'utf8');
+  const m = text.match(/^(---\n)([\s\S]*?\n)(---\n[\s\S]*)$/);
+  if (!m) throw new HttpError(500, `Front matter illisible dans ${dirName}.`);
+
+  let fm = m[2].replace(/^en:(?:[ \t]*\[\][ \t]*\n|[ \t]*\n(?:[ \t]*-.*\n)*)/m, '');
+  const block = enBlock(clean);
+  if (/^de:\n(?:[ \t]+-.*\n)+/m.test(fm)) {
+    fm = fm.replace(/^(de:\n(?:[ \t]+-.*\n)+)/m, (all) => all + block);
+  } else if (/^slug:/m.test(fm)) {
+    fm = fm.replace(/^slug:/m, block + 'slug:');
+  } else {
+    fm += block;
+  }
+
+  fs.writeFileSync(file, m[1] + fm + m[3]);
+  return { ok: true, en: clean };
 }
 
 // --- HTTP layer ----------------------------------------------------------
@@ -391,6 +517,7 @@ async function handle(req, res) {
       locations: listLocations(),
       inbox: listInbox(),
       history: listPosts(),
+      en: listEn(),
       postCount: listPostDates().length,
       inboxDir: INBOX_DIR,
     });
@@ -420,6 +547,20 @@ async function handle(req, res) {
     return serveFile(res, ensureThumb(src, `post:${dirName}`), 'image/jpeg');
   }
 
+  if (req.method === 'GET' && pathname.startsWith('/api/post-photo/')) {
+    const dirName = decodeURIComponent(pathname.slice('/api/post-photo/'.length));
+    assertSafeName(dirName);
+    const src = path.join(POSTS_DIR, dirName, 'feature.jpg');
+    if (!fs.existsSync(src)) return sendJSON(res, 404, { error: 'not found' });
+    return serveFile(res, ensureThumb(src, `post:${dirName}`, 1200), 'image/jpeg');
+  }
+
+  if (req.method === 'POST' && /^\/api\/post\/[^/]+\/en$/.test(pathname)) {
+    const dirName = decodeURIComponent(pathname.split('/')[3]);
+    const body = await readJSON(req);
+    return sendJSON(res, 200, setPostEn(dirName, body.en));
+  }
+
   if (req.method === 'GET' && pathname.startsWith('/api/post/')) {
     const dirName = decodeURIComponent(pathname.slice('/api/post/'.length));
     return sendJSON(res, 200, getPost(dirName));
@@ -427,13 +568,13 @@ async function handle(req, res) {
 
   if (req.method === 'POST' && pathname === '/api/posts') {
     const body = await readJSON(req);
-    return sendJSON(res, 200, createPost(body));
+    return sendJSON(res, 200, await createPost(body));
   }
 
   if (req.method === 'POST' && pathname.startsWith('/api/post/')) {
     const dirName = decodeURIComponent(pathname.slice('/api/post/'.length));
     const body = await readJSON(req);
-    return sendJSON(res, 200, updatePost(dirName, body));
+    return sendJSON(res, 200, await updatePost(dirName, body));
   }
 
   sendJSON(res, 404, { error: 'not found' });

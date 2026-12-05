@@ -1,0 +1,12 @@
+<figcaption>
+	<details class="photo-credit">
+		<summary title="{{ i18n "credits" }}" aria-label="{{ i18n "credits" }}"></summary>
+		<div>
+			{{ if .Params.feature_image_caption }}
+				{{ .Params.feature_image_caption | markdownify }}
+			{{ else }}
+				{{ i18n "credit" | safeHTML }}
+			{{ end }}
+		</div>
+	</details>
+</figcaption>

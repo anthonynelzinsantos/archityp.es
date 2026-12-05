@@ -1,7 +1,8 @@
 {{ define "main" }}
 <script>
 	window.__openPopover = {
-		url: '{{ .RelPermalink }}'
+		url: '{{ .RelPermalink }}',
+		wallTitle: '{{ printf "%s — %s" (site.GetPage "/tous").Title site.Title }}'
 	};
 </script>
 <article class="{{ partial "post-class.html" . }}" style="display:none">
@@ -12,14 +13,22 @@
 		<h1>{{ .Title }}</h1>
 		{{ .Content }}
 		<div class="meta">
-			{{ range .Params.de }}
-			{{ $tag := site.GetPage (printf "/de/%s" .) }}
-				{{ if $tag }}
-					<a href="{{ $tag.RelPermalink }}" title="Tous les architypes de {{ $tag.Title }}">{{ $tag.Title }}</a>
+			<p class="chips">
+				{{ range .Params.de }}
+					{{ $tag := site.GetPage (printf "/de/%s" .) }}
+					{{ if $tag }}<a href="{{ $tag.RelPermalink }}" title="{{ i18n "chip.city" (dict "City" (partial "place-name.html" $tag.Title)) }}">{{ $tag.Title }}</a>{{ end }}
 				{{ end }}
-			{{ end }}
+				{{ range .Params.en }}
+					{{ $tag := site.GetPage (printf "/en/%s" .) }}
+					{{ if $tag }}<a href="{{ $tag.RelPermalink }}" title="{{ i18n "chip.family" (dict "Family" ($tag.Title | lower)) }}">{{ $tag.Title }}</a>{{ end }}
+				{{ end }}
+			</p>
 			<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006/01/02" }}</time>
 		</div>
+		<p class="keys" aria-hidden="true">
+			<span class="keys__pointer">{{ i18n "keys.pointer" | safeHTML }}</span>
+			<span class="keys__touch">{{ i18n "keys.touch" }}</span>
+		</p>
 	</div>
 </article>
 {{ end }}

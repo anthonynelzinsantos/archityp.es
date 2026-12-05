@@ -3,6 +3,8 @@ title: "Librairie Jean-Claude Vrain (Paris)"
 date: 2025-09-13T15:00:00Z
 de:
   - "paris-fr"
+en:
+  - "empattement"
 slug: "librairie-jean-claude-vrain-paris"
 ---
 

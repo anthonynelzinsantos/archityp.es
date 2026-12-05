@@ -3,6 +3,8 @@ title: "Cinéma Élysée (Lyon)"
 date: 2025-09-23T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "cinema-elysee-lyon"
 ---
 

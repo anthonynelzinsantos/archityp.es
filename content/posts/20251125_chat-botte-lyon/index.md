@@ -3,6 +3,8 @@ title: "Chat botté (Lyon)"
 date: 2025-11-25T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "scripte"
 slug: "chat-botte-lyon"
 ---
 

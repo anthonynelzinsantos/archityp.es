@@ -3,6 +3,8 @@ title: "Billard Charlemagne (Lyon)"
 date: 2025-06-07T15:30:00Z
 de:
   - "lyon-fr"
+en:
+  - "empattement"
 slug: "billard-charlemagne-lyon"
 ---
 

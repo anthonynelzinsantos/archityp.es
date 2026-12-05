@@ -3,11 +3,11 @@ title: "Monique Couture (Toulon)"
 date: 2025-10-01T15:00:00Z
 de:
   - "toulon-fr"
+en:
+  - "scripte"
 slug: "monique-couture-toulon"
 ---
 
 Photo prise en février 2019. La suite au coin de la rue :
 
-<figure class="kg-card kg-image-card">
-<img src="/content/images/2025/08/monique-couture-toulon-1.jpg" class="kg-image" loading="lazy" srcset="/content/images/size/w600/2025/08/monique-couture-toulon-1.jpg 600w, /content/images/size/w1000/2025/08/monique-couture-toulon-1.jpg 1000w, /content/images/2025/08/monique-couture-toulon-1.jpg 1024w" sizes="(min-width: 720px) 720px" width="1024" height="768" />
-</figure>
+![Au coin de la rue, « Monique » écrit en capitales et en script sur le mur, à côté d’une fontaine.](monique-couture-toulon-1.jpg)

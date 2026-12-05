@@ -1,5 +1,6 @@
 ---
 title: "Konsa (Bobo-Dioulasso)"
+draft: true
 date: 2025-06-05T15:30:00Z
 de:
   - "bobo-dioulasso-bf"

@@ -3,6 +3,8 @@ title: "Herboristerie (Aix-les-Bains)"
 date: 2026-07-20T15:00:00Z
 de:
   - "aix-les-bains-fr"
+en:
+  - "empattement"
 slug: "herboristerie-aix-les-bains"
 ---
 

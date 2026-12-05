@@ -3,6 +3,8 @@ title: "Boucherie Jeandel (Lyon)"
 date: 2026-04-30T15:00:31Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "boucherie-jeandel-lyon"
 ---
 

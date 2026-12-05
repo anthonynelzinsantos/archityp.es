@@ -1,0 +1,18 @@
+{{ $feature := .Resources.GetMatch "feature.*" }}
+<header class="page-head page-head--place">
+	<h1 class="page-head__title" style="--len: {{ strings.RuneCount .Title }}">{{ .Title }}</h1>
+	{{ with $feature }}
+		{{ $s := .Resize "750x" }}
+		{{ $m := .Resize "1140x" }}
+		{{ $l := .Resize "1920x" }}
+		<figure class="page-stage">
+			<img
+				srcset="{{ $s.RelPermalink }} 750w, {{ $m.RelPermalink }} 1140w, {{ $l.RelPermalink }} 1920w"
+				sizes="calc(100vw - 2 * var(--gutter))"
+				src="{{ $m.RelPermalink }}"
+				width="{{ $l.Width }}" height="{{ $l.Height }}"
+				alt="{{ $.Params.feature_image_alt }}">
+			{{ partial "photo-credit.html" $ }}
+		</figure>
+	{{ end }}
+</header>

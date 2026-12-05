@@ -1,0 +1,9 @@
+{{- $img := .PageInner.Resources.Get .Destination -}}
+{{- if $img -}}
+{{- $sm := $img.Resize "480x" -}}
+{{- $md := $img.Resize "750x" -}}
+{{- $lg := $img.Resize "1140x" -}}
+<img src="{{ $md.RelPermalink }}" srcset="{{ $sm.RelPermalink }} 480w, {{ $md.RelPermalink }} 750w, {{ $lg.RelPermalink }} 1140w" sizes="(min-width: 860px) 22rem, 94vw" width="{{ $md.Width }}" height="{{ $md.Height }}" alt="{{ .PlainText }}" loading="lazy"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- else -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- end -}}

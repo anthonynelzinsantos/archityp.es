@@ -1,0 +1,10 @@
+{{ define "main" }}
+	<header class="page-head page-head--wall">
+		<p class="eyebrow">{{ .Params.eyebrow }}</p>
+		<h1 class="page-head__title" style="--len: {{ strings.RuneCount .Title }}">{{ .Title }}</h1>
+		{{ with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+	</header>
+	<section class="section section--flush">
+		{{ partial "typefaces.html" . }}
+	</section>
+{{ end }}

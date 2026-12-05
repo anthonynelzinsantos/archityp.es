@@ -3,6 +3,8 @@ title: "L’Angelus (Paris)"
 date: 2025-12-28T15:00:00Z
 de:
   - "paris-fr"
+en:
+  - "scripte"
 slug: "langelus-paris"
 ---
 

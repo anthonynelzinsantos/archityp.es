@@ -3,75 +3,59 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<title>{{ block "title" . }}{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}{{ end }}</title>
+		<title>{{ block "title" . }}{{ if .IsHome }}{{ .Site.Title }} — {{ .Site.Params.description }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}{{ end }}</title>
 
-		{{ with resources.Get "css/screen.css" | minify | fingerprint }}
+		{{ $css := slice (resources.Get "css/typography.css") (resources.Get "css/screen.css") }}
+		{{ with $css | resources.Concat "css/site.css" | minify | fingerprint }}
 			<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
 		{{ end }}
-		
+
 		{{ with .OutputFormats.Get "rss" }}
 			{{ printf `<link rel=%q type=%q href=%q title=%q>` .Rel .MediaType.Type .Permalink site.Title | safeHTML }}
 		{{ end }}
-		
+
 		<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="shortcut icon" href="/favicon.ico" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		<meta name="apple-mobile-web-app-title" content="{{ .Site.Title }}" />
 		<link rel="manifest" href="/site.webmanifest" />
-		
-		
-		{{ partial "opengraph.html" . }}
-		{{ partial "schema.html" . }}
+		<meta name="theme-color" content="#5A2FD0" />
+
+
+		{{ $social := printf "%s\n%s" (partial "opengraph.html" .) (partial "schema.html" .) }}
+		{{ with .Resources.GetMatch "feature.*" }}
+			{{ if gt .Width 1024 }}{{ $social = replace $social .Permalink (.Resize "1024x").Permalink }}{{ end }}
+		{{ end }}
+		{{ $social | safeHTML }}
 		{{ partial "head-extra.html" . }}
 	</head>
 
-	<body class="{{ partial "body-class.html" . }}">
-		<header class="site-header">
-			<a class="home glass" href="{{ "/" | relLangURL }}" title="Tous les architypes"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" viewBox="0 0 256 256"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"></path></svg></a>
+	<body{{ if .IsHome }} class="home-template"{{ end }}>
+		<a class="skip-link" href="#main">{{ i18n "skip" }}</a>
 
-			{{ if eq .Kind "term" }}<div class="tag glass">{{ .Title }}</div>{{ end }}
+		{{ partial "topbar.html" . }}
 
-			<button class="filter glass" type="button" popovertarget="filter-palette" title="Filtrer les architypes">
-				<svg class="filter__icon filter__icon--open" xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 256 256"><path d="M200,136a8,8,0,0,1-8,8H64a8,8,0,0,1,0-16H192A8,8,0,0,1,200,136Zm32-56H24a8,8,0,0,0,0,16H232a8,8,0,0,0,0-16Zm-80,96H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16Z"></path></svg>
-				{{ partial "icon-close.html" (dict "size" 32 "class" "filter__icon filter__icon--close") }}
-			</button>
-			<div id="filter-palette" class="filter-palette glass" popover>
-				<p class="filter-palette__title">Localisation</p>
-				<ul>
-					{{ range site.Taxonomies.de.Alphabetical }}
-						<li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a></li>
-					{{ end }}
-				</ul>
-			</div>
-
-			<a class="about glass" href="{{ "/about/" | relLangURL }}" title="À propos d’Architypes">
-				<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 256 256"><path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"></path></svg>
-			</a>
-		</header>
-
-		<main class="site-main">
+		<main id="main" class="site-main">
 			{{ block "main" . }}{{ end }}
 		</main>
 
-		<footer class="site-footer">
-		</footer>
+		{{ partial "footer.html" . }}
 
 		<dialog class="article-popover">
-			<div class="article-popover__inner post">
-				<button class="article-popover__close glass" aria-label="Fermer">
+			<div class="article-popover__inner post" tabindex="-1" autofocus>
+				<button class="article-popover__close glass" aria-label="{{ i18n "close" }}">
 					{{ partial "icon-close.html" (dict "size" 26) }}
 				</button>
 				<div class="article-popover__content"></div>
 			</div>
 		</dialog>
 
-		<script>
-			var max_pages = parseInt('{{ block "max_pages" . }}1{{ end }}');
-		</script>
-
 		{{ with resources.Get "js/main.js" | minify | fingerprint }}
 			<script type="text/javascript" src="{{ .RelPermalink }}"></script>
+		{{ end }}
+		{{ with resources.Get "js/map.js" | minify | fingerprint }}
+			<script type="text/javascript" src="{{ .RelPermalink }}" defer></script>
 		{{ end }}
 
 		{{ partial "foot-extra.html" . }}

@@ -1,0 +1,13 @@
+{{ define "main" }}
+	{{ partial "page-banner.html" . }}
+
+	<div class="page-body">
+		<div class="page-text">
+			<p class="page-lead">{{ strings.TrimSpace .RawContent | markdownify }}</p>
+			<p class="page-links">
+				<a href="{{ "/" | relLangURL }}">{{ i18n "back_home" }}</a>
+				<a href="{{ "/tous/" | relLangURL }}">{{ (site.GetPage "/tous").Title }}</a>
+			</p>
+		</div>
+	</div>
+{{ end }}

@@ -3,6 +3,8 @@ title: "Laboratoires Pourquery (Lyon)"
 date: 2026-02-05T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "laboratoires-pourquery-lyon"
 ---
 

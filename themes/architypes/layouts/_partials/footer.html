@@ -1,0 +1,15 @@
+{{ $page := site.GetPage "/footer" }}
+{{ $sections := after 1 (split (printf "\n%s" (strings.TrimSpace $page.RawContent)) "\n## ") }}
+<footer class="site-footer">
+	<div class="site-footer__grid">
+		{{ range $sections }}
+			{{ $lines := split . "\n" }}
+			<section>
+				<h2>{{ strings.TrimSpace (index $lines 0) }}</h2>
+				{{ $html := string ($page.RenderString (dict "display" "block") (delimit (after 1 $lines) "\n")) }}
+				{{ range site.Params.me }}{{ $html = replace $html (printf `href="%s"` .) (printf `href="%s" rel="me"` .) }}{{ end }}
+				{{ $html | safeHTML }}
+			</section>
+		{{ end }}
+	</div>
+</footer>

@@ -3,6 +3,8 @@ title: "Byron (Londres)"
 date: 2025-05-29T15:30:00Z
 de:
   - "londres-gb"
+en:
+  - "lineale"
 slug: "byron-londres"
 ---
 

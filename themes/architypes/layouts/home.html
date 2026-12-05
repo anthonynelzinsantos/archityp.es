@@ -1,11 +1,46 @@
 {{ define "main" }}
 	{{ $posts := where site.RegularPages "Section" "posts" }}
-	{{ $paginator := .Paginate $posts }}
-	<div class="grid">
-		{{ range $paginator.Pages }}
-			{{ partial "loop.html" . }}
-		{{ end }}
-	</div>
-{{ end }}
+	{{ $recent := $posts.ByDate.Reverse }}
+	{{ $placeCount := len site.Taxonomies.de }}
 
-{{ define "max_pages" }}{{ (.Paginate (where site.RegularPages "Section" "posts")).TotalPages }}{{ end }}
+	<section class="hero">
+		<p class="hero__tagline">{{ site.Params.description }}</p>
+		<h1 class="hero__wordmark" aria-label="{{ site.Title }}">Archi<span>types</span></h1>
+		<div class="marquee-wrap">
+			<div class="marquee" data-marquee data-gallery role="region" aria-label="{{ i18n "marquee.label" }}" tabindex="0">
+				<div class="marquee__track">
+					{{ range first 24 $recent }}{{ partial "loop.html" . }}{{ end }}
+				</div>
+			</div>
+			<button class="marquee__toggle glass" type="button" aria-pressed="false" aria-label="{{ i18n "marquee.pause" }}" data-pause="{{ i18n "marquee.pause" }}" data-resume="{{ i18n "marquee.resume" }}">
+				<svg class="marquee__icon marquee__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+				<svg class="marquee__icon marquee__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+			</button>
+		</div>
+		<p class="section-bar"><a class="more" href="{{ "/tous/" | relLangURL }}">{{ .Params.all | markdownify }}</a></p>
+	</section>
+
+	{{ with .Params.places }}
+	<section class="section places" id="villes" aria-labelledby="places-title">
+		<header class="section-head">
+			<p class="eyebrow">{{ .eyebrow | markdownify }}</p>
+			<h2 id="places-title">{{ partial "fill.html" (dict "text" .title "vars" (dict "n" $placeCount)) | markdownify }}</h2>
+			<p class="lead">{{ .lead | markdownify }}</p>
+		</header>
+		{{ partial "places.html" $ }}
+	</section>
+	{{ end }}
+
+	{{ if (site.GetPage "/caracteres").RegularPages }}
+	{{ with .Params.typefaces }}
+	<section class="section typefaces" id="caracteres" aria-labelledby="typefaces-title">
+		<header class="section-head">
+			<p class="eyebrow">{{ .eyebrow | markdownify }}</p>
+			<h2 id="typefaces-title">{{ .title | markdownify }}</h2>
+			<p class="lead">{{ .lead | markdownify }}</p>
+		</header>
+		{{ partial "typefaces.html" $ }}
+	</section>
+	{{ end }}
+	{{ end }}
+{{ end }}

@@ -3,6 +3,8 @@ title: "Passage assurances alsaciennes (Strasbourg)"
 date: 2026-12-11T15:00:00Z
 de:
   - "strasbourg-fr"
+en:
+  - "scripte"
 slug: "passage-assurances-alsaciennes-strasbourg"
 ---
 

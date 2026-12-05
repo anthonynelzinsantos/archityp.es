@@ -1,0 +1,34 @@
+{{ $terms := site.Taxonomies.de.ByCount }}
+{{ $rank := newScratch }}
+{{ $level := -1 }}
+{{ $previous := 0 }}
+{{ range $terms }}
+	{{ if ne .Count $previous }}{{ $level = add $level 1 }}{{ $previous = .Count }}{{ end }}
+	{{ $rank.Set .Name $level }}
+{{ end }}
+{{ $steps := $level }}
+{{ $scales := newScratch }}
+{{ range $terms }}
+	{{ $position := 1.0 }}
+	{{ if gt $steps 0 }}{{ $position = div (float ($rank.Get .Name)) (float $steps) }}{{ end }}
+	{{ $scales.Set .Name (add 1 (mul 2.2 (math.Pow (sub 1 $position) 1.6))) }}
+{{ end }}
+{{ $points := slice }}
+{{ range $terms }}
+	{{ $p := .Page }}
+	{{ if and $p.Params.lat $p.Params.lng }}
+		{{ $points = $points | append (dict "slug" .Name "title" (partial "place-name.html" $p.Title) "pays" $p.Params.pays "lat" $p.Params.lat "lng" $p.Params.lng "count" .Count "s" ($scales.Get .Name) "url" $p.RelPermalink) }}
+	{{ end }}
+{{ end }}
+<div class="places-layout">
+	<ol class="place-index" data-place-index>
+		{{ range $terms }}
+			{{ $p := .Page }}
+			<li style="--s: {{ printf "%.3f" ($scales.Get .Name) }}"><a href="{{ $p.RelPermalink }}" data-place="{{ .Name }}" title="{{ $p.Params.pays }}"><span class="place-index__name">{{ partial "place-name.html" $p.Title }}</span><sub class="place-index__count">{{ .Count }}</sub></a></li>
+		{{ end }}
+	</ol>
+	<div class="map-wrap">
+		<div id="map" class="map" data-basemap="{{ site.Params.mapStyle }}" data-mode="overview" data-text="{{ partial "map-text.html" }}" role="img" aria-label="{{ i18n "map.europe" }}"></div>
+	</div>
+	<script type="application/json" id="map-data">{{ jsonify $points | safeJS }}</script>
+</div>

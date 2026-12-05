@@ -3,6 +3,8 @@ title: "Ultramod (Paris)"
 date: 2025-08-16T15:00:00Z
 de:
   - "paris-fr"
+en:
+  - "lineale"
 slug: "ultramod-paris"
 ---
 

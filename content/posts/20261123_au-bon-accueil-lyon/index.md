@@ -3,6 +3,8 @@ title: "Au bon accueil (Lyon)"
 date: 2026-11-23T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "au-bon-accueil-lyon"
 ---
 
