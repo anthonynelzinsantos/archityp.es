@@ -20,7 +20,7 @@ credits: "Crédits de la photo"
 credit: 'Image <a href="https://anthonynelzinsantos.com/">Anthony Nelzin-Santos</a> (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">CC BY-NC-SA 4.0</a>).'
 keys:
   pointer: "Naviguez avec <kbd>⏴</kbd> <kbd>⏵</kbd> · Cliquez pour (dé)zoomer et explorer · Fermez avec <kbd>esc</kbd>"
-  touch: "Balayez pour parcourir, vers le bas pour fermer, touchez la photo pour l’agrandir."
+  touch: "Naviguez avec <kbd>⏴</kbd> <kbd>⏵</kbd> · Touchez pour (dé)zoomer et explorer · Fermez avec <kbd>⏷</kbd>"
 chip:
   city: "Tous les architypes de {{ .City }}"
   family: "Tous les architypes en lettres {{ .Family }}"
