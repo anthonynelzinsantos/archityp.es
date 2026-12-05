@@ -3,6 +3,9 @@ title: "La rotonde des Tuileries (Paris)"
 date: 2025-05-22T15:30:00Z
 de:
   - "paris-fr"
+en:
+  - "fantaisiste"
+  - "empattement"
 slug: "la-rotonde-des-tuileries-paris"
 ---
 

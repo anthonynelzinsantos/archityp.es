@@ -3,6 +3,8 @@ title: "Librairie Septentrion (Saint-Malo)"
 date: 2025-07-29T15:00:00Z
 de:
   - "saint-malo-fr"
+en:
+  - "empattement"
 slug: "librairie-septentrion-saint-malo"
 ---
 

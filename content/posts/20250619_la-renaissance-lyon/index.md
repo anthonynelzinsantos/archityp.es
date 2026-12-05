@@ -4,7 +4,7 @@ date: 2025-06-19T15:30:00Z
 de:
   - "lyon-fr"
 en:
-  - "scripte"
+  - "lineale"
 slug: "la-renaissance-lyon"
 ---
 

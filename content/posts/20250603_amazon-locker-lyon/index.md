@@ -3,6 +3,8 @@ title: "Amazon Locker (Lyon)"
 date: 2025-06-03T15:30:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "amazon-locker-lyon"
 ---
 

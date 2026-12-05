@@ -3,6 +3,9 @@ title: "Le petit Maillot (Paris)"
 date: 2025-06-12T15:30:00Z
 de:
   - "paris-fr"
+en:
+  - "empattement"
+  - "manuaire"
 slug: "le-petit-maillot-paris"
 ---
 

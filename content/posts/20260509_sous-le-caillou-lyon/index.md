@@ -1,10 +1,10 @@
 ---
 title: "Sous le caillou (Lyon)"
-date: 2026-05-09T15:00:29Z
+date: 2026-05-09T15:00:00Z
 de:
   - "lyon-fr"
 en:
-  - "manuaire"
+  - "fantaisiste"
 slug: "sous-le-caillou-lyon"
 ---
 

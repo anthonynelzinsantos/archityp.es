@@ -3,6 +3,8 @@ title: "Charlemagne Mecanic (Lyon)"
 date: 2025-06-10T15:30:00Z
 de:
   - "lyon-fr"
+en:
+  - "fantaisiste"
 slug: "charlemagne-mecanic-lyon"
 ---
 

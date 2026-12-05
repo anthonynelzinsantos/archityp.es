@@ -3,6 +3,9 @@ title: "Hôtel de la gare (Parsac-Rimondeix)"
 date: 2025-06-17T15:30:00Z
 de:
   - "parsac-rimondeix-fr"
+en:
+  - "empattement"
+  - "fantaisiste"
 slug: "hotel-de-la-gare-parsac-rimondeix"
 ---
 

@@ -4,7 +4,7 @@ date: 2026-07-23T15:00:00Z
 de:
   - "aix-les-bains-fr"
 en:
-  - "empattement"
+  - "lineale"
 slug: "hotel-savoy-aix-les-bains"
 ---
 

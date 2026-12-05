@@ -3,6 +3,8 @@ title: "Studio photo (Saint-Gaultier)"
 date: 2025-05-24T15:30:00Z
 de:
   - "saint-gaultier-fr"
+en:
+  - "scripte"
 slug: "studio-photo-saint-gaultier"
 ---
 

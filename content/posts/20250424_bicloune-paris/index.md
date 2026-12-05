@@ -3,6 +3,8 @@ title: "Bicloune (Paris)"
 date: 2025-04-24T10:00:00Z
 de:
   - "paris-fr"
+en:
+  - "lineale"
 slug: "bicloune-paris"
 ---
 

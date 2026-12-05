@@ -4,7 +4,7 @@ date: 2025-06-07T15:30:00Z
 de:
   - "lyon-fr"
 en:
-  - "empattement"
+  - "lineale"
 slug: "billard-charlemagne-lyon"
 ---
 

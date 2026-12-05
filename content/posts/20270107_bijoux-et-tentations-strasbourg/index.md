@@ -4,7 +4,7 @@ date: 2027-01-07T15:00:00Z
 de:
   - "strasbourg-fr"
 en:
-  - "fantaisiste"
+  - "empattement"
 slug: "bijoux-et-tentations-strasbourg"
 ---
 

@@ -4,7 +4,7 @@ date: 2025-08-09T15:00:00Z
 de:
   - "lyon-fr"
 en:
-  - "scripte"
+  - "manuaire"
 slug: "choc-corridor-lyon"
 ---
 

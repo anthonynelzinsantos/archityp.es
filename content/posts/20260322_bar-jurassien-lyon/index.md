@@ -1,10 +1,10 @@
 ---
 title: "Bar Jurassien (Lyon)"
-date: 2026-03-22T16:00:40Z
+date: 2026-03-22T16:00:00Z
 de:
   - "lyon-fr"
 en:
-  - "empattement"
+  - "lineale"
 slug: "bar-jurassien-lyon"
 ---
 

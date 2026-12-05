@@ -1,10 +1,10 @@
 ---
 title: "Carrossier service (Lyon)"
-date: 2026-03-28T16:00:22Z
+date: 2026-03-28T16:00:00Z
 de:
   - "lyon-fr"
 en:
-  - "empattement"
+  - "lineale"
 slug: "carrossier-service-lyon"
 ---
 

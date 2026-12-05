@@ -1,10 +1,11 @@
 ---
 title: "Le Sélect (Le Mans)"
-date: 2026-03-07T16:00:45Z
+date: 2026-03-07T16:00:00Z
 de:
   - "le-mans-fr"
 en:
-  - "fantaisiste"
+  - "lineale"
+  - "scripte"
 slug: "le-select-le-mans"
 ---
 

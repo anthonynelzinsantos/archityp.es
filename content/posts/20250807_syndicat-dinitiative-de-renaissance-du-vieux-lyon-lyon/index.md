@@ -3,6 +3,8 @@ title: "Syndicat d’initiative de renaissance du Vieux Lyon (Lyon)"
 date: 2025-08-07T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "empattement"
 slug: "syndicat-dinitiative-de-renaissance-du-vieux-lyon-lyon"
 ---
 

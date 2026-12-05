@@ -3,6 +3,8 @@ title: "El pabellón del espejo (Madrid)"
 date: 2025-07-15T15:00:00Z
 de:
   - "madrid-es"
+en:
+  - "fantaisiste"
 slug: "el-pabellon-del-espejo-madrid"
 ---
 

@@ -1,11 +1,13 @@
 ---
-title: "Serrurerie ferronerie (Lyon)"
+title: "Serrurerie ferronnerie (Lyon)"
 date: 2026-01-18T15:00:00Z
 de:
   - "lyon-fr"
 en:
-  - "empattement"
-slug: "serrurerie-ferronerie-lyon"
+  - "lineale"
+aliases:
+  - "serrurerie-ferronerie-lyon"
+slug: "serrurerie-ferronnerie-2-lyon"
 ---
 
 Photo prise en juin 2020. Avec tous les volets fermés à double tour, bien sûr.

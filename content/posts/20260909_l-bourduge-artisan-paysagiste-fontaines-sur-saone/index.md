@@ -4,7 +4,7 @@ date: 2026-09-09T15:00:00Z
 de:
   - "fontaines-sur-saone-fr"
 en:
-  - "manuaire"
+  - "lineale"
 slug: "l-bourduge-artisan-paysagiste-fontaines-sur-saone"
 ---
 

@@ -3,6 +3,8 @@ title: "CIML (Lyon)"
 date: 2025-05-01T15:30:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "ciml-lyon"
 ---
 

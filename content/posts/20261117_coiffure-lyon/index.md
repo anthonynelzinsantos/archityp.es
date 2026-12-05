@@ -4,7 +4,7 @@ date: 2026-11-17T15:00:00Z
 de:
   - "lyon-fr"
 en:
-  - "scripte"
+  - "manuaire"
 slug: "coiffure-lyon"
 ---
 

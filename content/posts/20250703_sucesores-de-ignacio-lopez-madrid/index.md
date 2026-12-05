@@ -3,6 +3,9 @@ title: "Sucesores de Ignacio López (Madrid)"
 date: 2025-07-03T15:00:00Z
 de:
   - "madrid-es"
+en:
+  - "manuaire"
+  - "scripte"
 slug: "sucesores-de-ignacio-lopez-madrid"
 ---
 

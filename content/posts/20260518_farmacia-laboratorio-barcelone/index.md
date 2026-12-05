@@ -1,10 +1,10 @@
 ---
 title: "Farmacia Laboratorio (Barcelone)"
-date: 2026-05-18T15:00:22Z
+date: 2026-05-18T15:00:00Z
 de:
   - "barcelone-es"
 en:
-  - "fantaisiste"
+  - "construite"
 slug: "farmacia-laboratorio-barcelone"
 ---
 

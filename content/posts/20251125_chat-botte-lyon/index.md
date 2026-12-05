@@ -4,7 +4,8 @@ date: 2025-11-25T15:00:00Z
 de:
   - "lyon-fr"
 en:
-  - "scripte"
+  - "empattement"
+  - "fantaisiste"
 slug: "chat-botte-lyon"
 ---
 

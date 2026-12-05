@@ -3,6 +3,8 @@ title: "Carbones Calvin (Madrid)"
 date: 2025-07-01T15:00:00Z
 de:
   - "madrid-es"
+en:
+  - "lineale"
 slug: "carbones-calvin-madrid"
 ---
 

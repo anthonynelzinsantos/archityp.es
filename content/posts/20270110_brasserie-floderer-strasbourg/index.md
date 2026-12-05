@@ -4,7 +4,7 @@ date: 2027-01-10T15:00:00Z
 de:
   - "strasbourg-fr"
 en:
-  - "fantaisiste"
+  - "lineale"
 slug: "brasserie-floderer-strasbourg"
 ---
 

@@ -3,6 +3,8 @@ title: "Complementos de la mujer (Madrid)"
 date: 2025-06-28T15:00:00Z
 de:
   - "madrid-es"
+en:
+  - "lineale"
 slug: "complementos-de-la-mujer-madrid"
 ---
 

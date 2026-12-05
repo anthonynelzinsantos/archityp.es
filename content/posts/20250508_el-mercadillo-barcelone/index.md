@@ -3,6 +3,8 @@ title: "El Mercadillo (Barcelone)"
 date: 2025-05-08T15:30:00Z
 de:
   - "barcelone-es"
+en:
+  - "lineale"
 slug: "el-mercadillo-barcelone"
 ---
 

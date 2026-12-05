@@ -4,6 +4,9 @@ draft: true
 date: 2025-06-05T15:30:00Z
 de:
   - "bobo-dioulasso-bf"
+en:
+  - "empattement"
+  - "lineale"
 slug: "konsa-bobo-dioulasso"
 ---
 

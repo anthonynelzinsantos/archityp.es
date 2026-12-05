@@ -4,6 +4,7 @@ date: 2025-12-10T15:00:00Z
 de:
   - "lyon-fr"
 en:
+  - "empattement"
   - "fantaisiste"
 slug: "momo-coiffure-lyon"
 ---

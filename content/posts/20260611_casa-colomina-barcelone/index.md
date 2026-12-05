@@ -4,7 +4,8 @@ date: 2026-06-11T15:00:00Z
 de:
   - "barcelone-es"
 en:
-  - "empattement"
+  - "fantaisiste"
+  - "lineale"
 slug: "casa-colomina-barcelone"
 ---
 

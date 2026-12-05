@@ -3,6 +3,9 @@ title: "Farmacia Loureda (Madrid)"
 date: 2025-07-12T15:00:00Z
 de:
   - "madrid-es"
+en:
+  - "empattement"
+  - "lineale"
 slug: "farmacia-loureda-madrid"
 ---
 

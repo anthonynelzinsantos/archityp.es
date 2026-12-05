@@ -3,6 +3,8 @@ title: "Amicale laïque (Pleudihen-sur-Rance)"
 date: 2025-07-17T15:00:00Z
 de:
   - "pleudihen-sur-rance-fr"
+en:
+  - "lineale"
 slug: "amicale-laique-pleudihen-sur-rance"
 ---
 

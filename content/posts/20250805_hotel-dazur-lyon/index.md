@@ -3,6 +3,9 @@ title: "Hôtel d’Azur (Lyon)"
 date: 2025-08-05T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
+  - "manuaire"
 slug: "hotel-dazur-lyon"
 ---
 

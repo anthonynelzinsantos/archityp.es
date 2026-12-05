@@ -3,6 +3,8 @@ title: "Derotronic (Lyon)"
 date: 2025-08-02T15:00:00Z
 de:
   - "lyon-fr"
+en:
+  - "lineale"
 slug: "derotronic-lyon"
 ---
 
