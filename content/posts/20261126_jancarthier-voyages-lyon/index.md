@@ -9,4 +9,4 @@ en:
 slug: "jancarthier-voyages-lyon"
 ---
 
-Photo prise en septembre 2022. Des lettres tellement pressées de partir qu’elles se télescopent.
+Photo prise en décembre 2022. Des lettres tellement pressées de partir qu’elles se télescopent.
