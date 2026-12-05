@@ -2,10 +2,10 @@
 	{{ $feature := .Resources.GetMatch "feature.*" }}
 	{{ $src := index (first 1 (where site.RegularPages "Slug" .Params.inspired_by)) 0 }}
 	{{ with .Resources.GetMatch "font.*" }}
-		<style>
-			@font-face { font-display: swap; font-family: "{{ $.Title }}"; src: url({{ .RelPermalink }}) format("woff2"); }
-			.font { --specimen-font: "{{ $.Title }}", var(--font-display); --specimen-weight: 400; }
-		</style>
+		{{ $rules := printf `@font-face { font-display: swap; font-family: %q; src: url(%s) format("woff2"); } .font { --specimen-font: %q, var(--font-display); --specimen-weight: 400; }` $.Title .RelPermalink $.Title }}
+		{{ with resources.FromString (printf "css/font-%s.css" $.File.ContentBaseName) $rules | minify | fingerprint }}
+			<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+		{{ end }}
 	{{ end }}
 
 	<article class="font">

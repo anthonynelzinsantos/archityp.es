@@ -65,21 +65,26 @@ Options +SymLinksIfOwnerMatch
     Header always set Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=()"
 
     # ── Content-Security-Policy ───────────────────────────────────────
-    # Tuned for the Architypes theme + Tinylytics analytics:
+    # Tuned for the Architypes theme + Tinylytics analytics + the OpenFreeMap map:
     #   - All first-party CSS, JS, images, and fonts are same-origin
     #   - The theme emits three small inline <script> blocks per page
     #     (__openPopover / __openAbout / max_pages), which requires
     #     'unsafe-inline' for script-src. This is acceptable here
     #     because the site is fully static — there's no user-generated
     #     content path that could inject a hostile <script>.
-    #   - 'unsafe-inline' is NOT given for styles (the theme has no
-    #     inline styles).
+    #   - Inline <style> blocks stay blocked (style-src 'self'). Only
+    #     style attributes are allowed (style-src-attr), because the
+    #     theme hands per-element numbers to the CSS that way (title
+    #     length, place-name scale, e.g. style="--len: 14").
+    #   - The map fetches its style, tiles and glyphs from
+    #     tiles.openfreemap.org (connect-src) and parses tiles in a
+    #     blob: worker (worker-src).
     #   - tinylytics.app is whitelisted in script-src (to load the
     #     tracker) AND connect-src (the tracker phones home via fetch).
     #     img-src is whitelisted too for the tracking pixel
     #   - frame-ancestors 'none' is the modern replacement for
     #     X-Frame-Options: DENY.
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://tinylytics.app; style-src 'self'; img-src 'self' data: https://tinylytics.app; font-src 'self'; connect-src 'self' https://tinylytics.app; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://tinylytics.app; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tinylytics.app; font-src 'self'; connect-src 'self' https://tinylytics.app https://tiles.openfreemap.org; worker-src blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
 
     # ── Legacy clickjacking header (still useful for old browsers) ────
     Header always set X-Frame-Options "DENY"
