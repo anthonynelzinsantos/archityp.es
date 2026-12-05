@@ -208,7 +208,11 @@
 
   fieldset { border: none; margin: 0; padding: 0; min-width: 0; }
   legend { font-size: 13px; padding: 0; margin-bottom: 4px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .checklist { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 6px 12px; }
+  .checklist label { flex-direction: row; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+  .checklist input { accent-color: var(--accent); flex-shrink: 0; margin: 0; padding: 0; }
+  #new-en-open { margin-top: 8px; }
+  #new-en { margin-top: 8px; }
   .chip {
     border-radius: 99px;
     padding: 4px 12px;
@@ -221,8 +225,6 @@
     opacity: 0.6;
     margin-right: 4px;
   }
-  .chips:empty { display: none; }
-  .chip .remove { opacity: 0.6; margin-left: 6px; }
   #new-en > button { align-self: flex-end; }
   .todo-dot {
     flex-shrink: 0;
@@ -320,16 +322,17 @@
             <input type="time" id="time" value="15:00" required>
           </label>
         </div>
-        <label>Lettres de l’enseigne
-          <select id="en-select"></select>
-        </label>
-        <div id="new-en" class="row" hidden>
-          <label>Nouvelle famille
-            <input type="text" id="new-en-title" autocomplete="off" placeholder="Gothiques">
-          </label>
-          <button type="button" id="new-en-add">Ajouter</button>
-        </div>
-        <div id="en-chips" class="chips"></div>
+        <fieldset>
+          <legend>Lettres de l’enseigne</legend>
+          <div id="en-list" class="checklist"></div>
+          <button type="button" id="new-en-open">+ Nouvelle famille…</button>
+          <div id="new-en" class="row" hidden>
+            <label>Nouvelle famille
+              <input type="text" id="new-en-title" autocomplete="off" placeholder="Gothiques">
+            </label>
+            <button type="button" id="new-en-add">Ajouter</button>
+          </div>
+        </fieldset>
         <label>Texte
           <textarea id="caption" rows="5" placeholder="Photo prise en…"></textarea>
         </label>
@@ -389,7 +392,7 @@
     renderInbox();
     renderLocations();
     renderHistory();
-    renderEnChips();
+    renderEn();
     updateTriageButton();
   }
 
@@ -435,7 +438,7 @@
     state.picked = new Set();
     state.newEn = [];
     hideNewEn();
-    renderEnChips();
+    renderEn();
     updateFormMode();
     updateSubmitEnabled();
     fillCaptionHint(filename);
@@ -489,7 +492,7 @@
     state.picked = new Set(data.en || []);
     state.newEn = [];
     hideNewEn();
-    renderEnChips();
+    renderEn();
 
     updateTitleHint();
     updateFormMode();
@@ -598,7 +601,7 @@
     state.picked = new Set();
     state.newEn = [];
     hideNewEn();
-    renderEnChips();
+    renderEn();
     updateTitleHint();
     updateFormMode();
     updateSubmitEnabled();
@@ -662,37 +665,30 @@
     }
   }
 
-  function renderEnChips() {
-    const sel = document.getElementById('en-select');
-    sel.innerHTML = '<option value="">— ajouter une famille —</option>';
-    for (const st of state.en) {
-      if (state.picked.has(st.slug)) continue;
-      const opt = document.createElement('option');
-      opt.value = st.slug;
-      opt.textContent = st.title;
-      sel.appendChild(opt);
-    }
-    const newOpt = document.createElement('option');
-    newOpt.value = '__new__';
-    newOpt.textContent = '+ Nouvelle famille…';
-    sel.appendChild(newOpt);
-    sel.value = document.getElementById('new-en').hidden ? '' : '__new__';
+  function enCheckbox(label, checked, onChange) {
+    const wrap = document.createElement('label');
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = checked;
+    box.addEventListener('change', () => onChange(box.checked));
+    wrap.append(box, document.createTextNode(label));
+    return wrap;
+  }
 
-    const el = document.getElementById('en-chips');
+  function renderEn() {
+    const el = document.getElementById('en-list');
     el.innerHTML = '';
-    const entries = [
-      ...state.en.filter((st) => state.picked.has(st.slug)).map((st) => ({ label: st.title, remove: () => state.picked.delete(st.slug) })),
-      ...state.newEn.map((title) => ({ label: `${title} (nouvelle)`, remove: () => { state.newEn = state.newEn.filter((t) => t !== title); } })),
-    ];
-    for (const entry of entries) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'chip';
-      btn.setAttribute('aria-pressed', 'true');
-      btn.setAttribute('aria-label', `Retirer ${entry.label}`);
-      btn.innerHTML = `${escapeHtml(entry.label)}<span class="remove" aria-hidden="true">×</span>`;
-      btn.addEventListener('click', () => { entry.remove(); renderEnChips(); });
-      el.appendChild(btn);
+    for (const st of state.en) {
+      el.appendChild(enCheckbox(st.title, state.picked.has(st.slug), (on) => {
+        if (on) state.picked.add(st.slug); else state.picked.delete(st.slug);
+      }));
+    }
+    for (const title of state.newEn) {
+      el.appendChild(enCheckbox(`${title} (nouvelle)`, true, (on) => {
+        if (on) return;
+        state.newEn = state.newEn.filter((t) => t !== title);
+        renderEn();
+      }));
     }
   }
 
@@ -713,19 +709,12 @@
       state.newEn.push(title);
     }
     hideNewEn();
-    renderEnChips();
+    renderEn();
   }
 
-  document.getElementById('en-select').addEventListener('change', (e) => {
-    const value = e.target.value;
-    if (value === '__new__') {
-      document.getElementById('new-en').hidden = false;
-      document.getElementById('new-en-title').focus();
-      return;
-    }
-    hideNewEn();
-    if (value) state.picked.add(value);
-    renderEnChips();
+  document.getElementById('new-en-open').addEventListener('click', () => {
+    document.getElementById('new-en').hidden = false;
+    document.getElementById('new-en-title').focus();
   });
   document.getElementById('new-en-add').addEventListener('click', addNewEn);
   document.getElementById('new-en-title').addEventListener('keydown', (e) => {
