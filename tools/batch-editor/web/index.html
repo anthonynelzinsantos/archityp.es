@@ -205,6 +205,19 @@
     margin: 0;
   }
   .empty { color: var(--muted); font-size: 13px; }
+  .conflicts {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--danger);
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .conflicts p { margin: 0; color: var(--danger); }
+  .conflicts button { margin: 0 2px; padding: 2px 8px; }
 
   fieldset { border: none; margin: 0; padding: 0; min-width: 0; }
   legend { font-size: 13px; padding: 0; margin-bottom: 4px; }
@@ -272,6 +285,7 @@
     <span class="spacer"></span>
     <button type="button" id="triage-open" hidden></button>
   </header>
+  <div id="conflicts" class="conflicts" role="alert" hidden></div>
   <main>
     <div class="left-col">
       <section class="inbox-panel">
@@ -313,6 +327,7 @@
         </label>
         <label>Slug
           <input type="text" id="slug" autocomplete="off" placeholder="imprimerie-lyon">
+          <span id="slug-hint" class="error" hidden></span>
         </label>
         <div class="row">
           <label>Date
@@ -361,7 +376,7 @@
   </div>
 
 <script>
-  const state = { inbox: [], locations: [], history: [], en: [], picked: new Set(), newEn: [], selected: null, editing: null, slugDirty: false, nextDate: '' };
+  const state = { inbox: [], locations: [], history: [], urls: {}, conflicts: [], en: [], picked: new Set(), newEn: [], selected: null, editing: null, slugDirty: false, nextDate: '' };
 
   function slugify(input) {
     return input
@@ -383,6 +398,8 @@
     state.inbox = data.inbox;
     state.locations = data.locations;
     state.history = data.history;
+    state.urls = data.urls || {};
+    state.conflicts = data.conflicts || [];
     state.en = data.en || [];
     state.nextDate = data.nextDate;
     document.getElementById('stats').textContent =
@@ -393,7 +410,32 @@
     renderLocations();
     renderHistory();
     renderEn();
+    renderConflicts();
+    updateSubmitEnabled();
     updateTriageButton();
+  }
+
+  function renderConflicts() {
+    const el = document.getElementById('conflicts');
+    el.innerHTML = '';
+    el.hidden = state.conflicts.length === 0;
+    for (const conflict of state.conflicts) {
+      const p = document.createElement('p');
+      p.append(`Plusieurs pages se disputent l’adresse /${conflict.url}/ : `);
+      conflict.owners.forEach((owner, i) => {
+        if (i) p.append(' · ');
+        if (owner.kind === 'reserved') {
+          p.append('adresse réservée au site');
+          return;
+        }
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = `« ${owner.title} »${owner.kind === 'alias' ? ' (alias)' : ''}`;
+        btn.addEventListener('click', () => loadPostForEdit(owner.dirName));
+        p.append(btn);
+      });
+      el.appendChild(p);
+    }
   }
 
   function renderInbox() {
@@ -516,10 +558,28 @@
     sel.value = current || '';
   }
 
+  function slugClash() {
+    const slug = document.getElementById('slug').value.trim().replace(/^\/+|\/+$/g, '').toLowerCase();
+    if (!slug) return null;
+    const current = state.editing ? (state.history.find((h) => h.dirName === state.editing) || {}).slug : '';
+    if (current && current.toLowerCase() === slug) return null;
+    const clash = (state.urls[slug] || []).find((o) => o.kind === 'reserved' || o.dirName !== state.editing);
+    return clash ? { slug, clash } : null;
+  }
+
+  function clashMessage({ slug, clash }) {
+    if (clash.kind === 'reserved') return `L’adresse /${slug}/ est réservée au site.`;
+    return `L’adresse /${slug}/ est déjà ${clash.kind === 'alias' ? 'un alias de' : 'celle de'} « ${clash.title} » (${clash.dirName}).`;
+  }
+
   function updateSubmitEnabled() {
     const title = document.getElementById('title').value.trim();
     const hasSource = state.selected || state.editing;
-    document.getElementById('submit-btn').disabled = !(hasSource && title);
+    const clash = slugClash();
+    const hint = document.getElementById('slug-hint');
+    hint.hidden = !clash;
+    hint.textContent = clash ? clashMessage(clash) : '';
+    document.getElementById('submit-btn').disabled = !(hasSource && title) || !!clash;
   }
 
   function updateFormMode() {
@@ -562,7 +622,7 @@
   }
 
   document.getElementById('title').addEventListener('input', updateSlugFromTitle);
-  document.getElementById('slug').addEventListener('input', () => { state.slugDirty = true; });
+  document.getElementById('slug').addEventListener('input', () => { state.slugDirty = true; updateSubmitEnabled(); });
 
   document.getElementById('location').addEventListener('change', (e) => {
     document.getElementById('new-location').hidden = e.target.value !== '__new__';

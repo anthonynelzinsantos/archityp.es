@@ -171,6 +171,9 @@ function parseFrontMatter(text) {
   const deBlockM = text.match(/^de:\n((?:\s*-\s*"[^"]*"\n?)+)/m);
   const bodyM = text.match(/^---\s*\n[\s\S]*?\n---\s*\n([\s\S]*)$/);
   const enM = text.match(/^en:(?:[ \t]*\[\][ \t]*|[ \t]*\n((?:[ \t]*-[ \t]*"[^"]*"[ \t]*\n?)+))/m);
+  const slugM = text.match(/^slug:[ \t]*["']?([^"'\n]*?)["']?[ \t]*$/m);
+  const aliasBlockM = text.match(/^aliases:[ \t]*\n((?:[ \t]*-[^\n]*\n?)+)/m);
+  const aliasInlineM = text.match(/^aliases:[ \t]*\[([^\]]*)\]/m);
 
   let de = '';
   if (deBlockM) {
@@ -183,11 +186,19 @@ function parseFrontMatter(text) {
     en = enM[1] ? [...enM[1].matchAll(/"([^"]*)"/g)].map((m) => m[1]) : [];
   }
 
+  const aliasSource = aliasBlockM ? aliasBlockM[1].replace(/^[ \t]*-[ \t]*/gm, '\n') : aliasInlineM ? aliasInlineM[1].replace(/,/g, '\n') : '';
+  const aliases = aliasSource
+    .split('\n')
+    .map((a) => a.trim().replace(/^["']|["']$/g, '').trim())
+    .filter(Boolean);
+
   return {
     title: titleM ? titleM[1].replace(/\\"/g, '"').replace(/\\\\/g, '\\') : '',
     date: dateM ? dateM[1] : '',
     de,
     en,
+    slug: slugM ? slugM[1] : '',
+    aliases,
     body: bodyM ? bodyM[1].trim() : '',
   };
 }
@@ -202,17 +213,84 @@ function listPosts() {
       let title = e.name;
       let date = '';
       let en = null;
+      let slug = e.name.replace(/^\d{8}_/, '');
       try {
         const parsed = parseFrontMatter(fs.readFileSync(path.join(POSTS_DIR, e.name, 'index.md'), 'utf8'));
         title = parsed.title || title;
         date = parsed.date;
         en = parsed.en;
+        slug = parsed.slug || slug;
       } catch {
         // no index.md — still list the folder so it isn't silently invisible
       }
-      return { dirName: e.name, title, date: date.slice(0, 10), hasEn: en !== null, en: en || [] };
+      return { dirName: e.name, title, slug, date: date.slice(0, 10), hasEn: en !== null, en: en || [] };
     })
     .sort((a, b) => (a.dirName < b.dirName ? 1 : a.dirName > b.dirName ? -1 : 0));
+}
+
+const urlKey = (url) => String(url).trim().replace(/^\/+|\/+$/g, '').toLowerCase();
+
+function reservedNames() {
+  const names = new Set(['css', 'js']);
+  const content = path.join(ROOT, 'content');
+  if (fs.existsSync(content)) {
+    for (const e of fs.readdirSync(content, { withFileTypes: true })) {
+      if (e.name.startsWith('.') || e.name.startsWith('_') || e.name === 'posts') continue;
+      names.add(urlKey(e.isDirectory() ? e.name : e.name.replace(/\.[^.]+$/, '')));
+    }
+  }
+  const statics = path.join(ROOT, 'static');
+  if (fs.existsSync(statics)) {
+    for (const e of fs.readdirSync(statics, { withFileTypes: true })) {
+      if (e.isDirectory() && !e.name.startsWith('.')) names.add(urlKey(e.name));
+    }
+  }
+  return names;
+}
+
+function urlOwners() {
+  const owners = new Map();
+  const add = (url, owner) => {
+    const key = urlKey(url);
+    if (!key) return;
+    const list = owners.get(key) || [];
+    if (!list.some((o) => o.dirName === owner.dirName && o.kind !== 'reserved' && owner.kind !== 'reserved')) list.push(owner);
+    owners.set(key, list);
+  };
+  for (const name of reservedNames()) add(name, { kind: 'reserved', title: '', dirName: '' });
+  if (fs.existsSync(POSTS_DIR)) {
+    for (const e of fs.readdirSync(POSTS_DIR, { withFileTypes: true })) {
+      if (!e.isDirectory()) continue;
+      let title = e.name;
+      let slug = e.name.replace(/^\d{8}_/, '');
+      let aliases = [];
+      try {
+        const parsed = parseFrontMatter(fs.readFileSync(path.join(POSTS_DIR, e.name, 'index.md'), 'utf8'));
+        title = parsed.title || title;
+        slug = parsed.slug || slug;
+        aliases = parsed.aliases;
+      } catch {
+        // no index.md — the folder name is the best guess at its address
+      }
+      add(slug, { kind: 'post', title, dirName: e.name });
+      for (const alias of aliases) add(alias, { kind: 'alias', title, dirName: e.name });
+    }
+  }
+  return owners;
+}
+
+function urlConflicts() {
+  return [...urlOwners()].filter(([, list]) => list.length > 1).map(([url, owners]) => ({ url, owners }));
+}
+
+function assertSlugFree(slug, { dirName = '', currentSlug = '' } = {}) {
+  if (currentSlug && urlKey(currentSlug) === urlKey(slug)) return;
+  const clash = (urlOwners().get(urlKey(slug)) || []).find((o) => o.kind === 'reserved' || o.dirName !== dirName);
+  if (!clash) return;
+  const address = `/${urlKey(slug)}/`;
+  if (clash.kind === 'reserved') throw new HttpError(409, `L’adresse ${address} est réservée au site.`);
+  const what = clash.kind === 'alias' ? 'un alias de' : 'celle de';
+  throw new HttpError(409, `L’adresse ${address} est déjà ${what} « ${clash.title} » (${clash.dirName}).`);
 }
 
 // Full editable data for one post. The title stored on disk already includes the
@@ -337,7 +415,7 @@ function createEn(title) {
 }
 
 // Validates and normalizes the fields shared by create and edit.
-async function parseCommonFields(body) {
+async function parseCommonFields(body, own = {}) {
   const cleanTitle = (body.title || '').trim();
   if (!cleanTitle) throw new HttpError(400, 'Le titre est obligatoire.');
 
@@ -346,13 +424,14 @@ async function parseCommonFields(body) {
   const stamp = `${body.date}T${cleanTime}:00Z`;
   const ymd = body.date.replace(/-/g, '');
 
+  const slug = (body.slug && body.slug.trim()) || slugify(cleanTitle);
+  if (!slug) throw new HttpError(400, 'Impossible de déduire un slug.');
+  assertSlugFree(slug, own);
+
   const de = await resolveLocation(body.deSlug, body.newLocation);
 
   const known = new Set(listEn().map((x) => x.slug));
   const picked = Array.isArray(body.en) ? body.en.filter((x) => known.has(x)) : [];
-
-  const slug = (body.slug && body.slug.trim()) || slugify(cleanTitle);
-  if (!slug) throw new HttpError(400, 'Impossible de déduire un slug.');
 
   for (const title of Array.isArray(body.newEn) ? body.newEn : []) {
     const created = createEn(title);
@@ -427,10 +506,12 @@ async function updatePost(dirName, body) {
     throw new HttpError(404, 'Architype introuvable.');
   }
 
-  const { cleanTitle, stamp, ymd, de, slug, caption, picked } = await parseCommonFields(body);
-
   const existingText = fs.readFileSync(path.join(oldDir, 'index.md'), 'utf8');
   const existing = parseFrontMatter(existingText);
+  const { cleanTitle, stamp, ymd, de, slug, caption, picked } = await parseCommonFields(body, {
+    dirName,
+    currentSlug: existing.slug || dirName.replace(/^\d{8}_/, ''),
+  });
   const extra = extraFrontMatter(existingText);
   const en = picked.length ? picked : existing.en && existing.en.length === 0 ? [] : null;
 
@@ -517,6 +598,8 @@ async function handle(req, res) {
       locations: listLocations(),
       inbox: listInbox(),
       history: listPosts(),
+      urls: Object.fromEntries(urlOwners()),
+      conflicts: urlConflicts(),
       en: listEn(),
       postCount: listPostDates().length,
       inboxDir: INBOX_DIR,
