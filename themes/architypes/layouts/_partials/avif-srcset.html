@@ -1,0 +1,5 @@
+{{- $out := slice -}}
+{{- range slice 300 750 1140 1920 -}}
+	{{- $out = $out | append (printf "%s %dw" ($.Resize (printf "%dx avif" .)).RelPermalink .) -}}
+{{- end -}}
+{{- return delimit $out ", " -}}

@@ -9,17 +9,20 @@
 	{{ $xl := $feature.Resize "1920x" }}
 	<figure class="{{ partial "post-class.html" $page }}" data-de="{{ delimit ($page.Params.de | default slice) " " }}" data-en="{{ delimit ($page.Params.en | default slice) " " }}">
 		<a class="post-link" aria-label="{{ i18n "tile" (dict "Title" $page.Title) }}" href="{{ $page.RelPermalink }}">
-			<img
-				class="post-image"
-				loading="lazy"
-				srcset="{{ $s.RelPermalink }} 300w,
-						{{ $m.RelPermalink }} 750w,
-						{{ $l.RelPermalink }} 1140w,
-						{{ $xl.RelPermalink }} 1920w"
-				sizes="{{ $sizes }}"
-				src="{{ $s.RelPermalink }}"
-				alt="{{ $page.Title }}"
-			>
+			<picture>
+				<source type="image/avif" srcset="{{ partial "avif-srcset.html" $feature }}" sizes="{{ $sizes }}">
+				<img
+					class="post-image"
+					loading="lazy"
+					srcset="{{ $s.RelPermalink }} 300w,
+							{{ $m.RelPermalink }} 750w,
+							{{ $l.RelPermalink }} 1140w,
+							{{ $xl.RelPermalink }} 1920w"
+					sizes="{{ $sizes }}"
+					src="{{ $s.RelPermalink }}"
+					alt="{{ $page.Title }}"
+				>
+			</picture>
 		</a>
 	</figure>
 {{ end }}

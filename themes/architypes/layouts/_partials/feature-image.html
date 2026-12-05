@@ -6,15 +6,18 @@
 	{{ $xl := $feature.Resize "1920x" }}
 	<figure data-ratio="{{ printf "%.4f" (div (float $l.Width) (float $l.Height)) }}">
 		<div class="photo" data-photo>
-			<img
-				srcset="{{ $s.RelPermalink }} 300w,
-						{{ $m.RelPermalink }} 750w,
-						{{ $l.RelPermalink }} 1140w,
-						{{ $xl.RelPermalink }} 1920w"
-				sizes="(min-width: 861px) calc(min(1280px, 94vw) - 22rem), 100vw"
-				src="{{ $l.RelPermalink }}"
-				width="{{ $l.Width }}" height="{{ $l.Height }}"
-				alt="{{ with .Params.feature_image_alt }}{{ . }}{{ else }}{{ $.Title }}{{ end }}">
+			<picture>
+				<source type="image/avif" srcset="{{ partial "avif-srcset.html" $feature }}" sizes="(min-width: 861px) calc(min(1280px, 94vw) - 22rem), 100vw">
+				<img
+					srcset="{{ $s.RelPermalink }} 300w,
+							{{ $m.RelPermalink }} 750w,
+							{{ $l.RelPermalink }} 1140w,
+							{{ $xl.RelPermalink }} 1920w"
+					sizes="(min-width: 861px) calc(min(1280px, 94vw) - 22rem), 100vw"
+					src="{{ $l.RelPermalink }}"
+					width="{{ $l.Width }}" height="{{ $l.Height }}"
+					alt="{{ with .Params.feature_image_alt }}{{ . }}{{ else }}{{ $.Title }}{{ end }}">
+			</picture>
 		</div>
 
 		{{ partial "photo-credit.html" . }}

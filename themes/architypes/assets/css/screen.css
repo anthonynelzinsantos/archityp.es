@@ -124,6 +124,7 @@ a:hover { text-decoration-thickness: 0.1em; }
 em, i { font-style: italic; }
 strong, b { font-weight: 700; }
 img { display: block; max-width: 100%; }
+picture { display: contents; }
 h1, h2, h3 { font-weight: 700; margin: 0; }
 p { margin: 0; }
 

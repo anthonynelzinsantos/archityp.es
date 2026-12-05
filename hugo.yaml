@@ -39,3 +39,8 @@ permalinks:
 imaging:
     quality: 90
     resampleFilter: "Lanczos"
+    avif:
+        compression: lossy
+        encoderSpeed: 10
+        hint: photo
+        quality: 85

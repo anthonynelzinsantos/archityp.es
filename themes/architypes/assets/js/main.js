@@ -290,12 +290,19 @@ document.addEventListener('DOMContentLoaded', function () {
             if (links.length < 2) return;
             const link = links[(index + links.length) % links.length];
             fetchArticle(link.href).then(function ({ doc }) {
-                const source = doc.querySelector('article figure img');
-                if (!source) return;
+                const original = doc.querySelector('article figure img');
+                if (!original) return;
+                const picture = document.createElement('picture');
+                original.closest('picture')?.querySelectorAll('source').forEach(function (s) {
+                    const copy = document.createElement('source');
+                    for (const attr of s.attributes) copy.setAttribute(attr.name, attr.value);
+                    picture.append(copy);
+                });
                 const image = new Image();
-                image.sizes = source.getAttribute('sizes') || '';
-                image.srcset = source.getAttribute('srcset') || '';
-                image.src = source.getAttribute('src');
+                picture.append(image);
+                image.sizes = original.getAttribute('sizes') || '';
+                image.srcset = original.getAttribute('srcset') || '';
+                image.src = original.getAttribute('src');
             }).catch(function () {});
         }
 
@@ -338,7 +345,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 f.classList.toggle('is-tweening', !!tween);
                 f.classList.toggle('is-zoomed', active());
                 img.style.transform = active() ? `translate(${state.x}px, ${state.y}px) scale(${state.s})` : '';
-                if (active() && img.sizes !== '300vw') img.sizes = '300vw';
+                if (active() && img.sizes !== '300vw') {
+                    img.sizes = '300vw';
+                    img.closest('picture')?.querySelectorAll('source').forEach(function (s) { s.sizes = '300vw'; });
+                }
             }
 
             function zoomAt(target, px, py, tween) {
