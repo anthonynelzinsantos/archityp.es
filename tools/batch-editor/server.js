@@ -19,6 +19,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { execFileSync } = require('node:child_process');
+const { cleanFile } = require('./jpeg-meta');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const POSTS_DIR = path.join(ROOT, 'content', 'posts');
@@ -350,9 +351,11 @@ function commitPhoto(filename, destDir) {
   const destPath = path.join(destDir, 'feature.jpg');
   const ext = path.extname(filename).toLowerCase();
   if (ext === '.jpg' || ext === '.jpeg') {
+    cleanFile(src);
     fs.renameSync(src, destPath);
   } else {
     execFileSync('sips', ['-s', 'format', 'jpeg', src, '--out', destPath], { stdio: 'ignore' });
+    cleanFile(destPath);
     fs.unlinkSync(src);
   }
   fs.rmSync(thumbPathFor(`inbox:${filename}`), { force: true });
@@ -492,7 +495,12 @@ async function createPost(body) {
 
   fs.mkdirSync(destDir, { recursive: true });
   fs.writeFileSync(path.join(destDir, 'index.md'), frontMatterFor(cleanTitle, stamp, de, slug, caption, picked.length ? picked : null));
-  commitPhoto(photoFilename, destDir);
+  try {
+    commitPhoto(photoFilename, destDir);
+  } catch (err) {
+    fs.rmSync(destDir, { recursive: true, force: true });
+    throw err;
+  }
 
   return { ok: true, dirName, deSlug: de, nextDate: nextDate() };
 }

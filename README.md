@@ -47,7 +47,7 @@ Every architype can be filed under one or more families of lettering (a storefro
 - `tools/batch-editor/` — local web UI for batch creation.
   - `node tools/batch-editor/server.js` → opens `http://127.0.0.1:4747`
   - drop exported photos in `_inbox/` (gitignored)
-  - pick a photo, fill the form, submit — writes the post + moves the photo in as `feature.jpg`
+  - pick a photo, fill the form, submit — writes the post + moves the photo in as `feature.jpg`, after removing its location metadata (GPS, city, region, country) and writing the author and licence into its EXIF (`Artist`, `Copyright`) and, where it has them, its XMP and IPTC (`jpeg-meta.js`)
   - date auto-advances by 3 days, location dropdown reuses/creates `de` terms, undo button for the last entry
   - a new location is geocoded through OpenStreetMap's Nominatim (only the city name and country code are sent) so it gets its pin on the map without typing coordinates; offline, it is created without one
   - the form has a "Lettres de l’enseigne" picker, and the posts list marks architypes that are still to classify
